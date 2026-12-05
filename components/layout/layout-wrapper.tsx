@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useState, useEffect } from "react";
+import { cn } from "@/lib/utils";
 import { SidebarProvider, useSidebar } from "@/components/providers/sidebar-provider";
 import { RefreshProvider } from "@/components/providers/refresh-provider";
 import { Sidebar } from "./sidebar";
@@ -11,34 +11,16 @@ import { Footer } from "@/components/landing/footer";
 
 function MainContent({ children }: { children: React.ReactNode }) {
   const { isCollapsed } = useSidebar();
-  const [paddingLeft, setPaddingLeft] = useState('0');
-  
-  useEffect(() => {
-    const updatePadding = () => {
-      // Only add padding on desktop (md breakpoint and above)
-      // On mobile, sidebar is overlay and doesn't need padding
-      if (window.innerWidth >= 768) {
-        setPaddingLeft(isCollapsed ? '4rem' : '16rem');
-      } else {
-        setPaddingLeft('0');
-      }
-    };
-    
-    // Set initial padding
-    if (typeof window !== 'undefined') {
-      updatePadding();
-      window.addEventListener('resize', updatePadding);
-      return () => window.removeEventListener('resize', updatePadding);
-    }
-  }, [isCollapsed]);
-  
+
+  // CSS breakpoint instead of JS measuring, so the first paint already has the
+  // right offset (measuring after mount slid the page over and hurt CLS).
+  // Mobile sidebar is an overlay, so no offset below md.
   return (
-    <main 
-      className="pt-14 min-h-screen transition-all duration-500 ease-in-out bg-background"
-      style={{ 
-        paddingLeft,
-        transition: 'padding-left 500ms ease-in-out'
-      }}
+    <main
+      className={cn(
+        "pt-14 min-h-screen bg-background transition-[padding] duration-500 ease-in-out",
+        isCollapsed ? "md:pl-16" : "md:pl-64"
+      )}
     >
       <div className="w-full h-full px-4 md:px-8 pb-8">{children}</div>
     </main>

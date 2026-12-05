@@ -100,14 +100,9 @@ export function Navbar() {
     <TooltipProvider>
       <nav 
         className={cn(
-          "fixed top-0 right-0 bg-background/95 backdrop-blur-xl border-b border-border z-40 flex items-center justify-between px-3 md:px-6 h-14 transition-all duration-500 ease-in-out"
+          "fixed top-0 left-0 right-0 bg-background/95 backdrop-blur-xl border-b border-border z-40 flex items-center justify-between px-3 md:px-6 h-14 transition-all duration-500 ease-in-out",
+          isCollapsed ? "md:left-16" : "md:left-64"
         )}
-        style={{
-          left: typeof window !== 'undefined' && window.innerWidth < 768 
-            ? '0' 
-            : (isCollapsed ? '4rem' : '16rem'),
-          transition: 'left 500ms ease-in-out'
-        }}
       >
         {/* Left side - DevUtils */}
         <div className="flex items-center gap-3">
