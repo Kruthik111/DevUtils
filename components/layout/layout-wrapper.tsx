@@ -23,6 +23,8 @@ function MainContent({ children }: { children: React.ReactNode }) {
       )}
     >
       <div className="w-full h-full px-4 md:px-8 pb-8">{children}</div>
+      {/* Inside main so it shares the sidebar offset */}
+      <Footer />
     </main>
   );
 }
@@ -48,7 +50,6 @@ export function LayoutWrapper({ children }: { children: React.ReactNode }) {
         <Navbar />
         <Sidebar />
         <MainContent>{children}</MainContent>
-        <Footer />
         <InstallPrompt />
       </SidebarProvider>
     </RefreshProvider>
