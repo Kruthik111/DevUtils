@@ -5,6 +5,7 @@ import { auth } from "@/lib/auth";
 import connectDB from "@/lib/mongodb";
 import Group from "@/lib/models/Group";
 import Note from "@/lib/models/Note";
+import { encryptNote, decryptNote } from "@/lib/crypto";
 
 type IncomingTab = {
   id: string;
@@ -56,7 +57,7 @@ export async function GET() {
 
     return NextResponse.json({
       groups: sanitizeGroups(groups),
-      notes: sanitizeNotes(notes),
+      notes: sanitizeNotes(notes).map(decryptNote),
     });
   } catch (error) {
     console.error("Error exporting notes backup:", error);
@@ -120,8 +121,10 @@ export async function POST(req: Request) {
       return {
         userId: userObjectId,
         id: newNoteId,
-        title: note.title || "Untitled Note",
-        blocks: Array.isArray(note.blocks) ? note.blocks : [],
+        ...encryptNote({
+          title: note.title || "Untitled Note",
+          blocks: Array.isArray(note.blocks) ? note.blocks : [],
+        }),
         groupId: mappedGroupId || null,
         tabId: mappedTabId || null,
         pin: note.pin != null && note.pin > 0 ? note.pin : null,

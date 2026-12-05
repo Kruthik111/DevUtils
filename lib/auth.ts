@@ -118,7 +118,6 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
           name: user.name || user.email.split("@")[0],
           image: user.image,
           password: hashed,
-          passwordPlain: undefined,
           role: user.email.toLowerCase() === 'gokruthik2003@gmail.com' ? "admin" : "user",
           hasAccess: ["/notes"], // default access; adjust if needed
           suspended: false,

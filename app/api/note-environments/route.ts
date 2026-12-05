@@ -2,6 +2,10 @@ import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import connectDB from "@/lib/mongodb";
 import NoteEnvironment from "@/lib/models/NoteEnvironment";
+import { encryptVars, decryptVars } from "@/lib/crypto";
+
+// Variables are encrypted at rest; decrypt before returning to the client.
+const toClient = (env: any) => ({ ...env, variables: decryptVars(env.variables) });
 
 // Environments scoped to the Notes page only — separate from /api/environments,
 // which belongs to the API testing page.
@@ -15,9 +19,10 @@ export async function GET() {
         await connectDB();
 
         const environments = await NoteEnvironment.find({ userId: session.user.id })
-            .sort({ isDefault: -1, createdAt: -1 });
+            .sort({ isDefault: -1, createdAt: -1 })
+            .lean();
 
-        return NextResponse.json({ environments });
+        return NextResponse.json({ environments: environments.map(toClient) });
     } catch (error) {
         console.error("Error fetching note environments:", error);
         return NextResponse.json({ message: "Internal server error" }, { status: 500 });
@@ -49,11 +54,11 @@ export async function POST(req: Request) {
         const environment = await NoteEnvironment.create({
             userId: session.user.id,
             name: name.trim(),
-            variables: variables || {},
+            variables: encryptVars(variables),
             isDefault: isDefault || false,
         });
 
-        return NextResponse.json({ environment });
+        return NextResponse.json({ environment: toClient(environment.toObject()) });
     } catch (error) {
         console.error("Error creating note environment:", error);
         return NextResponse.json({ message: "Internal server error" }, { status: 500 });
@@ -86,17 +91,17 @@ export async function PUT(req: Request) {
             { _id: id, userId: session.user.id },
             {
                 name,
-                variables: variables || {},
+                variables: encryptVars(variables),
                 isDefault: isDefault || false,
             },
             { new: true }
-        );
+        ).lean();
 
         if (!environment) {
             return NextResponse.json({ message: "Environment not found" }, { status: 404 });
         }
 
-        return NextResponse.json({ environment });
+        return NextResponse.json({ environment: toClient(environment) });
     } catch (error) {
         console.error("Error updating note environment:", error);
         return NextResponse.json({ message: "Internal server error" }, { status: 500 });

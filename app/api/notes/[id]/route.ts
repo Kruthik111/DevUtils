@@ -3,6 +3,7 @@ import { auth } from "@/lib/auth";
 import connectDB from "@/lib/mongodb";
 import Note from "@/lib/models/Note";
 import mongoose from "mongoose";
+import { encryptNote, decryptNote } from "@/lib/crypto";
 
 // Update a single note
 export async function PUT(
@@ -21,9 +22,8 @@ export async function PUT(
         const body = await req.json();
         
         // Extract note data
+        const { title, blocks } = encryptNote(body);
         const {
-            title,
-            blocks,
             pin,
             groupId,
             tabId,
@@ -116,7 +116,7 @@ export async function PUT(
 
         return NextResponse.json({ 
             success: true, 
-            note: updatedNote 
+            note: decryptNote(updatedNote.toObject())
         });
     } catch (error: any) {
         console.error("Error updating note:", error);

@@ -13,6 +13,7 @@ import { PulseDot } from "@/components/ui/pulse-dot";
 import { BackgroundUpload } from "./background-upload";
 import { useSidebar } from "@/components/providers/sidebar-provider";
 import { useSession, signOut } from "next-auth/react";
+import { clearNotesCache } from "@/lib/notes/storage";
 import { ConfirmDialog } from "@/components/notes/confirm-dialog";
 import { Notifications } from "./notifications";
 import {
@@ -297,6 +298,7 @@ export function Navbar() {
         title="Sign Out"
         message="Are you sure you want to sign out?"
         onConfirm={() => {
+          clearNotesCache(); // don't leave plaintext notes in localStorage
           signOut({ callbackUrl: "/login" });
           setShowLogoutConfirm(false);
         }}

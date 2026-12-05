@@ -3,6 +3,7 @@ import { auth } from "@/lib/auth";
 import connectDB from "@/lib/mongodb";
 import Note from "@/lib/models/Note";
 import Group from "@/lib/models/Group";
+import { encryptNote, decryptNote } from "@/lib/crypto";
 
 export async function GET(req: Request) {
     try {
@@ -29,7 +30,7 @@ export async function GET(req: Request) {
         // or return raw data and let frontend handle it.
         // For now, let's return the raw data and we'll adapt the frontend to use it.
 
-        return NextResponse.json({ groups, notes });
+        return NextResponse.json({ groups, notes: notes.map(decryptNote) });
     } catch (error) {
         console.error("Error fetching notes:", error);
         return NextResponse.json({ message: "Internal server error" }, { status: 500 });
@@ -50,7 +51,8 @@ export async function POST(req: Request) {
         // Check if this is a single note creation or full sync
         if (body.title && body.blocks) {
             // Single note creation
-            const { title, blocks, groupId, tabId, pin } = body;
+            const { groupId, tabId, pin } = body;
+            const { title, blocks } = encryptNote(body);
             
             const newNote = new Note({
                 userId: session.user.id,
@@ -68,7 +70,7 @@ export async function POST(req: Request) {
             
             return NextResponse.json({ 
                 success: true, 
-                note: newNote 
+                note: decryptNote(newNote.toObject())
             });
         }
         
@@ -135,8 +137,7 @@ export async function POST(req: Request) {
                 const updateData: any = {
                     userId: session.user.id,
                     id: note.id,
-                    title: note.title,
-                    blocks: note.blocks,
+                    ...encryptNote({ title: note.title, blocks: note.blocks }),
                     groupId: note.groupId || null,
                     tabId: note.tabId || null,
                     deleted: note.deleted || false,

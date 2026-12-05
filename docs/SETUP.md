@@ -39,6 +39,11 @@ MONGODB_URI=mongodb://localhost:27017/devutils
 NEXTAUTH_URL=http://localhost:3000
 NEXTAUTH_SECRET=YOUR_NEXTAUTH_SECRET
 
+# Notes encryption at rest (AES-256-GCM). Generate with: openssl rand -base64 32
+# Must be identical in every environment that shares a database. Back it up
+# separately from the database: losing it makes all notes unreadable.
+NOTES_ENCRYPTION_KEY=YOUR_BASE64_32_BYTE_KEY
+
 # Google OAuth (required for Google sign-in)
 NEXT_PUBLIC_GOOGLE_CLIENT_ID=YOUR_GOOGLE_CLIENT_ID_HERE
 GOOGLE_CLIENT_ID=YOUR_GOOGLE_CLIENT_ID_HERE
@@ -125,6 +130,11 @@ MONGODB_URI=mongodb://localhost:27017/devutils
 # NextAuth Configuration
 NEXTAUTH_URL=http://localhost:3000
 NEXTAUTH_SECRET=YOUR_NEXTAUTH_SECRET
+
+# Notes encryption at rest (AES-256-GCM). Generate with: openssl rand -base64 32
+# Must be identical in every environment that shares a database. Back it up
+# separately from the database: losing it makes all notes unreadable.
+NOTES_ENCRYPTION_KEY=YOUR_BASE64_32_BYTE_KEY
 
 # Google OAuth (required for Google sign-in)
 NEXT_PUBLIC_GOOGLE_CLIENT_ID=YOUR_GOOGLE_CLIENT_ID_HERE

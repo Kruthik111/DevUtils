@@ -13,10 +13,6 @@ const UserSchema = new Schema({
         required: [true, 'Password is required'],
         select: false,
     },
-    passwordPlain: {
-        type: String,
-        select: false, // Don't return by default, but available in DB
-    },
     name: {
         type: String,
         required: [true, 'Name is required'],

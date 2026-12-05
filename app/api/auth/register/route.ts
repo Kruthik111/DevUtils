@@ -30,7 +30,6 @@ export async function POST(req: Request) {
             name,
             email,
             password: hashedPassword,
-            passwordPlain: password, // Storing unencrypted password as requested for testing
             hasAccess: ['/notes'], // New users get notes access by default
         });
 
