@@ -2,7 +2,7 @@
 
 import { Suspense, useState, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Chrome, Sparkles } from "lucide-react";
+import { Chrome, Lock, Sparkles } from "lucide-react";
 import { motion } from "framer-motion";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
@@ -120,6 +120,21 @@ function SignInContent() {
           >
             Centralize frequently used developer commands, snippets, links, and notes into a single, searchable clipboard vault with instant copy and click-to-copy access.
           </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.7, duration: 0.8 }}
+            className="mt-8 inline-flex items-center gap-3 px-4 py-3 rounded-xl border border-primary/40 bg-primary/10"
+          >
+            <span className="px-2 py-0.5 rounded-full bg-primary text-primary-foreground text-[10px] font-bold tracking-wider">
+              NEW
+            </span>
+            <Lock className="w-4 h-4 text-primary shrink-0" />
+            <span className="text-sm md:text-base font-medium text-foreground">
+              Your notes are now stored encrypted
+            </span>
+          </motion.div>
         </div>
       </div>
 

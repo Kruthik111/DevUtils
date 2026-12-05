@@ -24,6 +24,7 @@ import { EnvironmentBar } from '@/components/notes/environment-bar';
 import { Environment, substituteVariables } from '@/lib/notes/env';
 import { copyToClipboard } from '@/lib/notes/clipboard';
 import { getEnvCopyTarget, setEnvCopyTarget } from '@/lib/notes/env-copy';
+import { EncryptionNotice } from '@/components/notes/encryption-notice';
 import { RefreshCw, ArrowUpDown, ArrowUp, ArrowDown, Search, Grid3x3, List, Plus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -1108,6 +1109,8 @@ export default function NotesPage() {
     <EnvironmentProvider>
     <div className="p-2 md:p-4 min-h-screen">
       <div className="w-full mx-auto">
+
+        <EncryptionNotice />
 
         {/* Tab Bar - Moved above search */}
         {activeGroup && (
