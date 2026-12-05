@@ -267,7 +267,7 @@ export function EnvironmentBar({ onEnvironmentChange, onCopyHotkey }: {
                                     Separate from API testing environments — used only for {'{{variables}}'} in notes.
                                 </p>
                             </div>
-                            <button
+                            <button aria-label="Close"
                                 onClick={() => {
                                     setShowModal(false);
                                     resetForm();

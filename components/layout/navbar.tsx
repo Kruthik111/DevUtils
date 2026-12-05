@@ -125,7 +125,7 @@ export function Navbar() {
           {/* Current page name */}
           <div className="flex items-center gap-2">
             <div className="w-7 h-7 rounded overflow-hidden border border-border/50 flex items-center justify-center">
-              <img src="/logo.png" alt="DevUtils" className="w-full h-full object-contain" />
+              <img src="/logo-sm.webp" width={28} height={28} alt="DevUtils" className="w-full h-full object-contain" />
             </div>
             <span className="text-lg font-bold text-foreground">{pageTitle}</span>
           </div>
@@ -149,7 +149,7 @@ export function Navbar() {
           <div className="relative" ref={menuRef}>
             <Tooltip>
               <TooltipTrigger asChild>
-                <Button
+                <Button aria-label="Change theme"
                   variant="ghost"
                   size="icon"
                   onClick={() => setShowThemeMenu(!showThemeMenu)}
@@ -239,7 +239,7 @@ export function Navbar() {
             >
               <div className="flex items-center justify-between p-6 border-b border-border/50">
                 <h3 className="text-lg font-bold">Theme</h3>
-                <Button
+                <Button aria-label="Close"
                   variant="ghost"
                   size="icon"
                   onClick={() => setShowThemeMenu(false)}

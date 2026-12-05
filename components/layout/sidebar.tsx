@@ -269,7 +269,7 @@ export function Sidebar() {
           {/* Brand Logo */}
           <div className={cn("p-6 flex items-center gap-3", isCollapsed && "justify-center")}>
             <div className="w-10 h-10 rounded-xl overflow-hidden shrink-0 border border-border/50">
-              <img src="/logo.png" alt="DevUtils Logo" className="w-full h-full object-contain" />
+              <img src="/logo-sm.webp" width={40} height={40} alt="DevUtils Logo" className="w-full h-full object-contain" />
             </div>
             {!isCollapsed && (
               <>
@@ -356,13 +356,13 @@ export function Sidebar() {
           <div className="p-6 border-b border-border flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 rounded-lg overflow-hidden border border-border/50">
-                <img src="/logo.png" alt="Logo" className="w-full h-full object-contain" />
+                <img src="/logo-sm.webp" width={32} height={32} alt="Logo" className="w-full h-full object-contain" />
               </div>
               <div className="flex flex-col">
                 <span className="text-xs font-black text-foreground uppercase tracking-tighter">DevUtils</span>
               </div>
             </div>
-            <Button
+            <Button aria-label="Close sidebar"
               variant="ghost"
               size="icon"
               onClick={() => setIsMobileSidebarOpen(false)}

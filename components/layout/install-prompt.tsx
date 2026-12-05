@@ -98,7 +98,7 @@ export function InstallPrompt() {
           >
             Install
           </button>
-          <button
+          <button aria-label="Dismiss"
             onClick={handleDismiss}
             className={cn(
               "w-8 h-8 flex items-center justify-center rounded-lg",

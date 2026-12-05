@@ -51,7 +51,7 @@ export function AddNoteForm({ onAdd, onQuickAdd }: AddNoteFormProps) {
                 <div className="flex gap-3 mb-6">
                     <Tooltip>
                         <TooltipTrigger asChild>
-                            <button
+                            <button aria-label="Add note"
                                 onClick={() => setIsFormVisible(true)}
                                 className="flex items-center justify-center w-12 h-12 rounded-xl bg-blue-600 text-white hover:bg-blue-700 transition-all shadow-lg"
                             >
@@ -64,7 +64,7 @@ export function AddNoteForm({ onAdd, onQuickAdd }: AddNoteFormProps) {
                     </Tooltip>
                     <Tooltip>
                         <TooltipTrigger asChild>
-                            <button
+                            <button aria-label="Quick add from clipboard"
                                 onClick={handleQuickAdd}
                                 className="flex items-center justify-center w-12 h-12 rounded-xl bg-green-600 text-white hover:bg-green-700 transition-all shadow-lg"
                             >

@@ -172,7 +172,7 @@ export function Notifications() {
 
   return (
     <div className="relative" ref={dropdownRef}>
-      <Button
+      <Button aria-label={unreadCount > 0 ? `Notifications (${unreadCount} unread)` : "Notifications"}
         variant="ghost"
         size="icon"
         onClick={() => setIsOpen(!isOpen)}
@@ -218,7 +218,7 @@ export function Notifications() {
                     <CheckCheck className="w-4 h-4 text-foreground/70" />
                   </Button>
                 )}
-                <Button
+                <Button aria-label="Close"
                   variant="ghost"
                   size="icon"
                   onClick={() => setIsOpen(false)}

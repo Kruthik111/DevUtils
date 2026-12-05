@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 
+// VERCEL_PROJECT_PRODUCTION_URL is set automatically on Vercel (no protocol)
 export const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") || "https://devutils.vercel.app";
+  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "https://devutils-v1.vercel.app");
 
 const ogImage = { url: "/appdesktoppreview.png", alt: "DevUtils – developer tools" };
 

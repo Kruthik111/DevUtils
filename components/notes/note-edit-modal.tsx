@@ -124,7 +124,7 @@ export function NoteEditModal({
                 {/* Header */}
                 <div className="flex items-center justify-between px-6 py-4 border-b border-border/30">
                     <h2 className="text-xl font-bold">Edit Note</h2>
-                    <Button
+                    <Button aria-label="Close"
                         variant="ghost"
                         size="icon"
                         onClick={onCancel}

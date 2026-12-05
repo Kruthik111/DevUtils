@@ -83,7 +83,7 @@ export function AddBlockForm({ onAdd, onCancel }: AddBlockFormProps) {
                     <Plus className="w-4 h-4" />
                     Add Block
                 </Button>
-                <Button
+                <Button aria-label="Cancel"
                     variant="outline"
                     onClick={onCancel}
                 >

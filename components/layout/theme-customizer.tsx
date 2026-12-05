@@ -137,7 +137,7 @@ export function ThemeCustomizer({ onOpen, isOpen: controlledIsOpen, onClose }: T
           >
             <div className="flex items-center justify-between p-6 border-b border-border/50">
               <h3 className="text-lg font-bold">Custom Theme</h3>
-              <Button
+              <Button aria-label="Close"
                 variant="ghost"
                 size="icon"
                 onClick={() => {

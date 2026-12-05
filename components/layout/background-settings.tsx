@@ -87,7 +87,7 @@ export function BackgroundSettings() {
         <div className="absolute top-full right-0 mt-2 w-64 bg-background/95 backdrop-blur-xl border border-border/50 rounded-2xl shadow-xl p-4 z-50">
           <div className="flex items-center justify-between mb-3">
             <h4 className="text-sm font-semibold">Background</h4>
-            <button
+            <button aria-label="Close"
               onClick={() => setIsOpen(false)}
               className="w-6 h-6 flex items-center justify-center rounded-lg hover:bg-background/80 transition-all"
             >
