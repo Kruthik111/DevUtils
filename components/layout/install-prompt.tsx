@@ -77,8 +77,8 @@ export function InstallPrompt() {
 
   return (
     <div className="fixed bottom-4 left-4 right-4 md:left-auto md:right-4 md:w-96 z-50 animate-in slide-in-from-bottom-5">
-      <div className="bg-background/95 backdrop-blur-xl border border-border/50 rounded-3xl shadow-2xl p-4 flex items-center gap-4">
-        <div className=" w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center">
+      <div className="bg-background/95 border border-border/50 rounded-xl p-4 flex items-center gap-4">
+        <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
           <Download className="w-6 h-6 text-primary" />
         </div>
         <div className="flex-1">
@@ -91,7 +91,7 @@ export function InstallPrompt() {
           <button
             onClick={handleInstallClick}
             className={cn(
-              "px-4 py-2 rounded-xl text-sm font-medium",
+              "px-4 py-2 rounded-lg text-sm font-medium",
               "bg-primary text-background",
               "hover:bg-primary/90 transition-all"
             )}

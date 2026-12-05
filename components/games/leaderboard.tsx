@@ -20,12 +20,12 @@ export function Leaderboard({ game, unit, refreshKey }: { game: string; unit: st
   const entries = data?.[period] ?? [];
 
   return (
-    <div className="bg-background/80 backdrop-blur-xl border border-border/50 rounded-2xl shadow-xl p-6">
+    <div className="bg-background/80 border border-border/50 rounded-xl p-6">
       <div className="flex items-center justify-between mb-4">
-        <h2 className="flex items-center gap-2 font-bold text-foreground">
+        <h2 className="flex items-center gap-2 font-semibold text-foreground">
           <Trophy className="w-5 h-5 text-primary" /> Leaderboard
         </h2>
-        <div className="flex bg-foreground/5 rounded-xl p-1 text-xs font-semibold">
+        <div className="flex bg-foreground/5 rounded-lg p-1 text-xs font-semibold">
           {(["weekly", "overall"] as const).map((p) => (
             <button
               key={p}
@@ -50,17 +50,17 @@ export function Leaderboard({ game, unit, refreshKey }: { game: string; unit: st
       ) : (
         <ol className="space-y-1">
           {entries.map((e, i) => (
-            <li key={e.userId} className="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-foreground/5">
-              <span className={cn("w-6 text-sm font-bold", i < 3 ? "text-primary" : "text-foreground/40")}>{i + 1}</span>
+            <li key={e.userId} className="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-foreground/5">
+              <span className={cn("w-6 text-sm font-semibold", i < 3 ? "text-primary" : "text-foreground/40")}>{i + 1}</span>
               {e.image ? (
                 <img src={e.image} alt="" className="w-7 h-7 rounded-full" referrerPolicy="no-referrer" />
               ) : (
-                <span className="w-7 h-7 rounded-full bg-primary/10 text-primary text-xs font-bold flex items-center justify-center">
+                <span className="w-7 h-7 rounded-full bg-primary/10 text-primary text-xs font-semibold flex items-center justify-center">
                   {e.name[0]?.toUpperCase()}
                 </span>
               )}
               <span className="flex-1 truncate text-sm text-foreground">{e.name}</span>
-              <span className="text-sm font-bold text-foreground">
+              <span className="text-sm font-semibold text-foreground">
                 {e.score} <span className="text-xs font-normal text-foreground/50">{unit}</span>
               </span>
             </li>

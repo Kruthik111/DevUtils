@@ -160,7 +160,7 @@ export function PageRenderer({ config, compact = false }: { config: DynamicPageC
                     {stats.map((stat) => {
                         const value = getByPath(result.data, stat.path);
                         return (
-                            <div key={stat.id} className="p-4 rounded-2xl border border-border bg-background/50">
+                            <div key={stat.id} className="p-4 rounded-xl border border-border bg-background/50">
                                 <div className="text-xs text-foreground/60">{stat.label}</div>
                                 <div className="text-2xl font-semibold mt-1 tabular-nums">
                                     {value === null || value === undefined ? '—' : String(value)}
@@ -265,8 +265,8 @@ export function PageRenderer({ config, compact = false }: { config: DynamicPageC
 
             {/* Error */}
             {result && !result.ok && (
-                <div className="flex items-start gap-3 p-4 rounded-2xl border border-red-500/30 bg-red-500/5">
-                    <AlertCircle className="w-5 h-5 text-red-500 shrink-0 mt-0.5" />
+                <div className="flex items-start gap-3 p-4 rounded-xl border border-danger/30 bg-danger/5">
+                    <AlertCircle className="w-5 h-5 text-danger shrink-0 mt-0.5" />
                     <div className="min-w-0">
                         <div className="font-medium text-sm">
                             {result.status ? `Request failed (${result.status})` : 'Could not reach the API'}
@@ -293,14 +293,14 @@ export function PageRenderer({ config, compact = false }: { config: DynamicPageC
             {loading && !result && (
                 <div className="space-y-2">
                     {Array.from({ length: 5 }).map((_, i) => (
-                        <div key={i} className="h-12 rounded-xl bg-foreground/5 animate-pulse" />
+                        <div key={i} className="h-12 rounded-lg bg-foreground/5 animate-pulse" />
                     ))}
                 </div>
             )}
 
             {/* Table */}
             {rows.length > 0 && layout === 'table' && (
-                <div className={cn('rounded-2xl border border-border overflow-hidden', loading && 'opacity-60')}>
+                <div className={cn('rounded-xl border border-border overflow-hidden', loading && 'opacity-60')}>
                     <div className="overflow-x-auto">
                         <table className="w-full text-sm">
                             <thead>
@@ -389,7 +389,7 @@ export function PageRenderer({ config, compact = false }: { config: DynamicPageC
                             <button
                                 key={index}
                                 onClick={() => setDetailRow(row)}
-                                className="text-left p-4 rounded-2xl border border-border bg-background/50 hover:bg-foreground/5 hover:border-primary/40 transition-all"
+                                className="text-left p-4 rounded-xl border border-border bg-background/50 hover:bg-foreground/5 hover:border-primary/40 transition-all"
                             >
                                 <div className="flex items-start gap-3">
                                     {image ? (
@@ -398,7 +398,7 @@ export function PageRenderer({ config, compact = false }: { config: DynamicPageC
                                             src={String(image)}
                                             alt=""
                                             loading="lazy"
-                                            className="w-11 h-11 rounded-xl object-cover border border-border shrink-0"
+                                            className="w-11 h-11 rounded-lg object-cover border border-border shrink-0"
                                         />
                                     ) : null}
                                     <div className="min-w-0 flex-1">
@@ -407,7 +407,7 @@ export function PageRenderer({ config, compact = false }: { config: DynamicPageC
                                                 {title !== null && title !== undefined ? String(title) : `Record ${index + 1}`}
                                             </div>
                                             {badge !== null && badge !== undefined && badge !== '' && (
-                                                <span className="text-[10px] font-medium px-1.5 py-0.5 rounded-md bg-primary/10 text-primary shrink-0">
+                                                <span className="text-xs font-medium px-1.5 py-0.5 rounded-md bg-primary/10 text-primary shrink-0">
                                                     {String(badge)}
                                                 </span>
                                             )}
@@ -502,7 +502,7 @@ export function PageRenderer({ config, compact = false }: { config: DynamicPageC
                                 <summary className="text-sm text-foreground/60 cursor-pointer inline-flex items-center gap-1.5">
                                     <Code2 className="w-3.5 h-3.5" /> Raw JSON
                                 </summary>
-                                <pre className="mt-2 p-3 rounded-xl bg-foreground/5 text-xs overflow-x-auto">
+                                <pre className="mt-2 p-3 rounded-lg bg-foreground/5 text-xs overflow-x-auto">
                                     {JSON.stringify(detailRow, null, 2)}
                                 </pre>
                             </details>

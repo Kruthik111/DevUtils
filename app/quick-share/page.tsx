@@ -470,7 +470,7 @@ export default function QuickSharePage() {
     <div className="min-h-screen bg-background p-6">
       <div className="max-w-6xl mx-auto">
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-foreground flex items-center gap-3 mb-2">
+          <h1 className="text-3xl font-semibold text-foreground flex items-center gap-3 mb-2">
             <Share2 className="w-8 h-8 text-primary" />
             Quick Share
           </h1>
@@ -482,8 +482,8 @@ export default function QuickSharePage() {
 
         {state === 'idle' && (
           <div className="grid lg:grid-cols-2 gap-6">
-            <div className="bg-background border border-border rounded-xl p-6 shadow-sm">
-              <h2 className="text-xl font-bold text-foreground mb-4 flex items-center gap-2">
+            <div className="bg-background border border-border rounded-lg p-6 shadow-sm">
+              <h2 className="text-xl font-semibold text-foreground mb-4 flex items-center gap-2">
                 <Share2 className="w-5 h-5 text-primary" />
                 Create Room
               </h2>
@@ -493,14 +493,14 @@ export default function QuickSharePage() {
               <button
                 id="quick-share-create-room"
                 onClick={createRoom}
-                className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-bold py-3 rounded-xl transition"
+                className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold py-3 rounded-lg transition"
               >
                 Create Room
               </button>
             </div>
 
-            <div className="bg-background border border-border rounded-xl p-6 shadow-sm">
-              <h2 className="text-xl font-bold text-foreground mb-4 flex items-center gap-2">
+            <div className="bg-background border border-border rounded-lg p-6 shadow-sm">
+              <h2 className="text-xl font-semibold text-foreground mb-4 flex items-center gap-2">
                 <Link2 className="w-5 h-5 text-primary" />
                 Join Room
               </h2>
@@ -519,7 +519,7 @@ export default function QuickSharePage() {
               <button
                 id="quick-share-join-room"
                 onClick={joinRoom}
-                className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-bold py-3 rounded-xl transition"
+                className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold py-3 rounded-lg transition"
               >
                 Join Room
               </button>
@@ -535,10 +535,10 @@ export default function QuickSharePage() {
         )}
 
         {state === 'waiting' && (
-          <div className="bg-background border border-primary/20 rounded-xl p-8 shadow-sm max-w-md mx-auto">
-            <h2 className="text-xl font-bold text-foreground mb-6">Share this code:</h2>
+          <div className="bg-background border border-primary/20 rounded-lg p-8 shadow-sm max-w-md mx-auto">
+            <h2 className="text-xl font-semibold text-foreground mb-6">Share this code:</h2>
             <div className="bg-secondary rounded-lg p-6 mb-6 text-center">
-              <p className="text-4xl font-mono font-bold text-primary tracking-widest">
+              <p className="text-4xl font-mono font-semibold text-primary ">
                 {roomCode}
               </p>
             </div>
@@ -546,7 +546,7 @@ export default function QuickSharePage() {
             <button
               id="quick-share-copy-code"
               onClick={copyCode}
-              className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-bold py-3 rounded-xl transition mb-3 flex items-center justify-center gap-2"
+              className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold py-3 rounded-lg transition mb-3 flex items-center justify-center gap-2"
             >
               {copied ? (
                 <>
@@ -564,7 +564,7 @@ export default function QuickSharePage() {
             <button
               id="quick-share-copy-link"
               onClick={copyLink}
-              className="w-full bg-secondary border border-border hover:bg-accent text-foreground font-bold py-3 rounded-xl transition flex items-center justify-center gap-2"
+              className="w-full bg-secondary border border-border hover:bg-accent text-foreground font-semibold py-3 rounded-lg transition flex items-center justify-center gap-2"
             >
               <Link2 className="w-4 h-4" />
               Copy Link
@@ -595,9 +595,9 @@ export default function QuickSharePage() {
 
         {(state === 'connected' || state === 'transferring') && (
           <div className="space-y-6">
-            <div className="flex items-center justify-between bg-background border border-border rounded-xl p-4">
+            <div className="flex items-center justify-between bg-background border border-border rounded-lg p-4">
               <div className="flex items-center gap-2">
-                <Wifi className="w-5 h-5 text-green-500" />
+                <Wifi className="w-5 h-5 text-success" />
                 <span className="font-semibold text-foreground">Connected</span>
               </div>
               <button
@@ -610,8 +610,8 @@ export default function QuickSharePage() {
             </div>
 
             <div className="grid lg:grid-cols-2 gap-6">
-              <div className="bg-background border border-border rounded-xl p-6">
-                <h3 className="text-lg font-bold text-foreground mb-4">Share Text</h3>
+              <div className="bg-background border border-border rounded-lg p-6">
+                <h3 className="text-lg font-semibold text-foreground mb-4">Share Text</h3>
                 <textarea
                   id="quick-share-text-input"
                   placeholder="Enter text to share..."
@@ -623,7 +623,7 @@ export default function QuickSharePage() {
                   id="quick-share-send-text"
                   onClick={sendText}
                   disabled={!textInput.trim()}
-                  className="w-full bg-primary hover:bg-primary/90 disabled:bg-primary/50 text-primary-foreground font-bold py-3 rounded-xl transition flex items-center justify-center gap-2"
+                  className="w-full bg-primary hover:bg-primary/90 disabled:bg-primary/50 text-primary-foreground font-semibold py-3 rounded-lg transition flex items-center justify-center gap-2"
                 >
                   <Send className="w-4 h-4" />
                   Send Text
@@ -631,7 +631,7 @@ export default function QuickSharePage() {
 
                 {receivedTexts.length > 0 && (
                   <div className="mt-6 space-y-3">
-                    <p className="text-xs font-bold text-foreground/60 uppercase">
+                    <p className="text-xs font-semibold text-foreground/60 ">
                       Received Messages
                     </p>
                     {receivedTexts.map((text, i) => (
@@ -649,8 +649,8 @@ export default function QuickSharePage() {
                 )}
               </div>
 
-              <div className="bg-background border border-border rounded-xl p-6">
-                <h3 className="text-lg font-bold text-foreground mb-4">Share Files</h3>
+              <div className="bg-background border border-border rounded-lg p-6">
+                <h3 className="text-lg font-semibold text-foreground mb-4">Share Files</h3>
                 <label className="block w-full border-2 border-dashed border-border rounded-lg p-6 text-center cursor-pointer hover:bg-secondary/50 transition">
                   <FileUp className="w-8 h-8 text-foreground/60 mx-auto mb-2" />
                   <p className="text-sm font-semibold text-foreground">
@@ -687,7 +687,7 @@ export default function QuickSharePage() {
 
                 {receivedFiles.length > 0 && (
                   <div className="mt-6 space-y-3">
-                    <p className="text-xs font-bold text-foreground/60 uppercase">
+                    <p className="text-xs font-semibold text-foreground/60 ">
                       Received Files
                     </p>
                     {receivedFiles.map((file, i) => (
@@ -720,8 +720,8 @@ export default function QuickSharePage() {
         )}
 
         {state === 'error' && (
-          <div className="bg-background border border-red-500/20 rounded-xl p-6 shadow-sm max-w-md mx-auto">
-            <h2 className="text-lg font-bold text-red-600 mb-4 flex items-center gap-2">
+          <div className="bg-background border border-danger/20 rounded-lg p-6 shadow-sm max-w-md mx-auto">
+            <h2 className="text-lg font-semibold text-danger mb-4 flex items-center gap-2">
               <AlertCircle className="w-5 h-5" />
               Error
             </h2>
@@ -729,7 +729,7 @@ export default function QuickSharePage() {
             <button
               id="quick-share-retry"
               onClick={reset}
-              className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-bold py-3 rounded-xl transition"
+              className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold py-3 rounded-lg transition"
             >
               Try Again
             </button>

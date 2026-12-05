@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from 'react';
-import { Edit2, Trash2, Plus, Pin } from 'lucide-react';
+import { ChevronDown, Edit2, Trash2, Plus, Pin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Note, TextBlock } from '@/lib/notes/types';
 import { TextBlockItem } from './text-block-item';
@@ -71,8 +71,7 @@ export function NoteItem({
         <div className="group relative">
             {/* Note Card */}
             <div className={cn(
-                "bg-background/80 backdrop-blur-xl border border-border shadow-lg overflow-hidden relative",
-                viewMode === 'grid' ? "rounded-xl md:rounded-2xl" : "rounded-lg"
+                "bg-secondary border border-border overflow-hidden relative rounded-xl"
             )}>
 
                 {/* Note Header */}
@@ -95,8 +94,8 @@ export function NoteItem({
                 >
                     <div className="flex items-center gap-2 flex-1 min-w-0">
                         {note.pin != null && note.pin > 0 && (
-                            <div className="flex items-center gap-1 text-yellow-500 shrink-0">
-                                <Pin className="w-4 h-4 fill-amber-900" />
+                            <div className="flex items-center gap-1 text-warning shrink-0">
+                                <Pin className="w-4 h-4 fill-warning" />
                                 <span className="text-xs font-semibold">{note.pin}</span>
                             </div>
                         )}
@@ -127,8 +126,12 @@ export function NoteItem({
                             </h3>
                         )}
                     </div>
-                    {/* Edit/Delete buttons - visible in header on mobile, below on desktop */}
-                    <div className="flex gap-2 md:hidden">
+                    {/* Actions: always visible on touch sizes, on hover/focus on desktop */}
+                    <div className="flex items-center gap-1 shrink-0 lg:opacity-0 lg:group-hover:opacity-100 focus-within:opacity-100 transition-opacity">
+                        <span className="lg:hidden flex items-center gap-1 px-1 text-xs text-foreground/50">
+                            {note.blocks.length}
+                            <ChevronDown className={cn("w-4 h-4 transition-transform", isExpanded && "rotate-180")} />
+                        </span>
                         <Button
                             variant="ghost"
                             size="icon"
@@ -136,7 +139,7 @@ export function NoteItem({
                                 e.stopPropagation();
                                 onEdit();
                             }}
-                            className="h-8 w-8 text-primary hover:bg-primary/20"
+                            className="h-8 w-8 text-foreground/50 hover:text-foreground"
                             title="Edit note"
                         >
                             <Edit2 className="w-4 h-4" />
@@ -148,7 +151,7 @@ export function NoteItem({
                                 e.stopPropagation();
                                 onDelete();
                             }}
-                            className="h-8 w-8 text-red-500 hover:bg-red-500/20"
+                            className="h-8 w-8 text-foreground/50 hover:text-danger hover:bg-danger/10"
                             title="Delete note"
                         >
                             <Trash2 className="w-4 h-4" />
@@ -171,34 +174,6 @@ export function NoteItem({
                             isEnvCopyTarget={block.id === envCopyBlockId}
                         />
                     ))}
-                </div>
-
-                {/* Edit/Delete buttons - visible below note on desktop */}
-                <div className="hidden md:flex items-center justify-end gap-2 px-3 py-2 border-t border-border/30">
-                    <Button
-                        variant="ghost"
-                        size="icon"
-                        onClick={(e) => {
-                            e.stopPropagation();
-                            onEdit();
-                        }}
-                        className="text-primary hover:bg-primary/20"
-                        title="Edit note"
-                    >
-                        <Edit2 className="w-4 h-4" />
-                    </Button>
-                    <Button
-                        variant="ghost"
-                        size="icon"
-                        onClick={(e) => {
-                            e.stopPropagation();
-                            onDelete();
-                        }}
-                        className="text-red-500 hover:bg-red-500/20"
-                        title="Delete note"
-                    >
-                        <Trash2 className="w-4 h-4" />
-                    </Button>
                 </div>
 
                 {/* Add Block Section - Collapsible on mobile/tablet */}

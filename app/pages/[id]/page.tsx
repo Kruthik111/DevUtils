@@ -52,7 +52,7 @@ export default function ViewDynamicPage() {
                 <div className="max-w-5xl mx-auto space-y-3 pt-4">
                     <div className="h-8 w-56 rounded-lg bg-foreground/5 animate-pulse" />
                     {Array.from({ length: 5 }).map((_, i) => (
-                        <div key={i} className="h-12 rounded-xl bg-foreground/5 animate-pulse" />
+                        <div key={i} className="h-12 rounded-lg bg-foreground/5 animate-pulse" />
                     ))}
                 </div>
             </div>

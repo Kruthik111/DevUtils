@@ -180,7 +180,7 @@ export function Notifications() {
       >
         <Bell className="w-4 h-4 text-foreground/70" />
         {unreadCount > 0 && (
-          <span className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-purple-600 px-1 text-[10px] font-medium leading-none text-white">
+          <span className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-xs font-medium leading-none text-primary-foreground">
             {unreadCount > 99 ? "99+" : unreadCount}
           </span>
         )}
@@ -195,7 +195,7 @@ export function Notifications() {
           />
 
           {/* Dropdown */}
-          <div className="absolute right-0 top-full mt-2 w-80 md:w-96 bg-background border border-border/50 rounded-lg shadow-xl z-50 max-h-[calc(100vh-5rem)] flex flex-col">
+          <div className="absolute right-0 top-full mt-2 w-80 md:w-96 bg-background border border-border/50 rounded-lg shadow-lg z-50 max-h-[calc(100vh-5rem)] flex flex-col">
             {/* Header */}
             <div className="flex items-center justify-between p-4 border-b border-border/50">
               <h3 className="text-sm font-semibold text-foreground">
@@ -258,7 +258,7 @@ export function Notifications() {
                             "w-2 h-2 rounded-full mt-2 shrink-0",
                             notification.read
                               ? "bg-transparent"
-                              : "bg-purple-600"
+                              : "bg-primary"
                           )}
                         />
                         <div className="flex-1 min-w-0">

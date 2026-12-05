@@ -98,11 +98,11 @@ export function CellValue({
                 <span
                     className={cn(
                         'inline-flex items-center gap-1.5 text-xs font-medium',
-                        truthy ? 'text-green-600 dark:text-green-600' : 'text-foreground/50',
+                        truthy ? 'text-success' : 'text-foreground/50',
                         className
                     )}
                 >
-                    <span className={cn('w-1.5 h-1.5 rounded-full', truthy ? 'bg-green-500' : 'bg-foreground/30')} />
+                    <span className={cn('w-1.5 h-1.5 rounded-full', truthy ? 'bg-success' : 'bg-foreground/30')} />
                     {truthy ? 'Yes' : 'No'}
                 </span>
             );

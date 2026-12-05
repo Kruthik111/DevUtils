@@ -36,7 +36,7 @@ export default function EditDynamicPage() {
             <div className="p-2 md:p-4">
                 <div className="max-w-3xl mx-auto space-y-3 pt-4">
                     {Array.from({ length: 4 }).map((_, i) => (
-                        <div key={i} className="h-32 rounded-2xl bg-foreground/5 animate-pulse" />
+                        <div key={i} className="h-32 rounded-xl bg-foreground/5 animate-pulse" />
                     ))}
                 </div>
             </div>

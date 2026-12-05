@@ -83,11 +83,11 @@ export default function DynamicPagesListPage() {
                 {pages === null ? (
                     <div className="space-y-3">
                         {Array.from({ length: 3 }).map((_, i) => (
-                            <div key={i} className="h-24 rounded-2xl bg-foreground/5 animate-pulse" />
+                            <div key={i} className="h-24 rounded-xl bg-foreground/5 animate-pulse" />
                         ))}
                     </div>
                 ) : pages.length === 0 ? (
-                    <div className="flex flex-col items-center justify-center py-20 text-center rounded-2xl border border-dashed border-border">
+                    <div className="flex flex-col items-center justify-center py-20 text-center rounded-xl border border-dashed border-border">
                         <Globe className="w-10 h-10 text-foreground/45 mb-3" />
                         <div className="font-medium">No pages yet</div>
                         <div className="text-sm text-foreground/60 mt-1 max-w-sm">
@@ -106,9 +106,9 @@ export default function DynamicPagesListPage() {
                             <div
                                 key={page._id}
                                 onClick={() => router.push(`/pages/${page._id}`)}
-                                className="p-4 rounded-2xl border border-border bg-background/50 hover:border-primary/40 hover:bg-foreground/5 transition-all cursor-pointer flex items-center gap-4"
+                                className="p-4 rounded-xl border border-border bg-background/50 hover:border-primary/40 hover:bg-foreground/5 transition-all cursor-pointer flex items-center gap-4"
                             >
-                                <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
+                                <div className="w-11 h-11 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
                                     {page.layout === 'cards' ? (
                                         <LayoutGrid className="w-5 h-5 text-primary" />
                                     ) : (
@@ -137,10 +137,10 @@ export default function DynamicPagesListPage() {
                                             e.stopPropagation();
                                             setDeleteId(page._id!);
                                         }}
-                                        className="p-2.5 rounded-lg hover:bg-red-500/10 transition-all"
+                                        className="p-2.5 rounded-lg hover:bg-danger/10 transition-all"
                                         title="Delete page"
                                     >
-                                        <Trash2 className="w-4 h-4 text-red-500" />
+                                        <Trash2 className="w-4 h-4 text-danger" />
                                     </button>
                                 </div>
                             </div>

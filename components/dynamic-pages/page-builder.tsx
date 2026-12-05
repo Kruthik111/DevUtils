@@ -58,7 +58,7 @@ const nextId = (prefix: string) => `${prefix}-${Date.now()}-${idCounter++}`;
 
 function Section({ step, title, hint, children }: { step: number; title: string; hint?: string; children: React.ReactNode }) {
     return (
-        <section className="rounded-2xl border border-border bg-background/50 p-5">
+        <section className="rounded-xl border border-border bg-background/50 p-5">
             <div className="flex items-baseline gap-2.5 mb-1">
                 <span className="w-6 h-6 rounded-full bg-primary/10 text-primary text-xs font-semibold flex items-center justify-center shrink-0 translate-y-0.5">
                     {step}
@@ -106,7 +106,7 @@ function KeyValueEditor({
                     />
                     <button
                         onClick={() => onChange(pairs.filter((p) => p.id !== pair.id))}
-                        className="p-2 rounded-lg text-red-500 hover:bg-red-500/10"
+                        className="p-2 rounded-lg text-danger hover:bg-danger/10"
                     >
                         <Trash2 className="w-3.5 h-3.5" />
                     </button>
@@ -330,7 +330,7 @@ export function PageBuilder({ initial, pageId }: { initial: DynamicPageConfig; p
             </div>
 
             {/* Configure / Preview tabs */}
-            <div className="flex gap-1 p-1 rounded-xl border border-border bg-background/50 w-fit">
+            <div className="flex gap-1 p-1 rounded-lg border border-border bg-background/50 w-fit">
                 {(
                     [
                         { value: 'configure', label: 'Configure', icon: Settings2 },
@@ -385,7 +385,7 @@ export function PageBuilder({ initial, pageId }: { initial: DynamicPageConfig; p
                 hint="The page calls this API from your browser. Fetch a sample to auto-detect the fields."
             >
                 {showCurlImport ? (
-                    <div className="mb-3 p-3 rounded-xl border border-primary/30 bg-primary/5">
+                    <div className="mb-3 p-3 rounded-lg border border-primary/30 bg-primary/5">
                         <div className="flex items-center justify-between mb-2">
                             <div className="text-sm font-medium inline-flex items-center gap-1.5">
                                 <Terminal className="w-4 h-4 text-primary" /> Import from cURL
@@ -541,7 +541,7 @@ export function PageBuilder({ initial, pageId }: { initial: DynamicPageConfig; p
                                 <div
                                     key={index}
                                     className={cn(
-                                        'p-2 rounded-xl border transition-colors',
+                                        'p-2 rounded-lg border transition-colors',
                                         col.visible ? 'border-border bg-background/50' : 'border-border/40 opacity-50'
                                     )}
                                 >
@@ -633,7 +633,7 @@ export function PageBuilder({ initial, pageId }: { initial: DynamicPageConfig; p
                                                     columns: prev.columns.filter((_, i) => i !== index),
                                                 }))
                                             }
-                                            className="p-1.5 rounded-lg text-red-500 hover:bg-red-500/10 shrink-0"
+                                            className="p-1.5 rounded-lg text-danger hover:bg-danger/10 shrink-0"
                                             title="Remove field"
                                         >
                                             <Trash2 className="w-3.5 h-3.5" />
@@ -648,7 +648,7 @@ export function PageBuilder({ initial, pageId }: { initial: DynamicPageConfig; p
                                                 placeholder="Value template, e.g. https://my-bucket.s3.amazonaws.com/{{value}}"
                                                 className={cn(smallInputCls, 'w-full font-mono text-xs')}
                                             />
-                                            <p className="text-[11px] text-foreground/50 mt-1">
+                                            <p className="text-xs text-foreground/50 mt-1">
                                                 <code className="text-primary">{'{{value}}'}</code> is replaced with the API
                                                 value — use it to turn IDs or S3 keys into full URLs, add units, etc. For
                                                 arrays it applies to every element.
@@ -683,7 +683,7 @@ export function PageBuilder({ initial, pageId }: { initial: DynamicPageConfig; p
                             key={value}
                             onClick={() => patch({ layout: value })}
                             className={cn(
-                                'flex-1 h-12 inline-flex items-center justify-center gap-2 rounded-xl border text-sm font-medium transition-all',
+                                'flex-1 h-12 inline-flex items-center justify-center gap-2 rounded-lg border text-sm font-medium transition-all',
                                 config.layout === value
                                     ? 'border-primary bg-primary/10 text-primary'
                                     : 'border-border bg-background/50 hover:bg-foreground/5'
@@ -740,10 +740,10 @@ export function PageBuilder({ initial, pageId }: { initial: DynamicPageConfig; p
                                             className={cn(smallInputCls, 'w-full h-10 font-mono text-xs')}
                                         />
                                         {expr && (
-                                            <div className="mt-1 text-[11px] text-foreground/55 truncate">
+                                            <div className="mt-1 text-xs text-foreground/55 truncate">
                                                 {previewRow ? (
                                                     preview === undefined || preview === null || preview === '' ? (
-                                                        <span className="text-amber-600">resolves to nothing</span>
+                                                        <span className="text-warning">resolves to nothing</span>
                                                     ) : (
                                                         <>→ {String(preview)}</>
                                                     )
@@ -804,7 +804,7 @@ export function PageBuilder({ initial, pageId }: { initial: DynamicPageConfig; p
                                                     className={cn(smallInputCls, 'w-full font-mono text-xs')}
                                                 />
                                                 {field.value && previewRow && (
-                                                    <div className="mt-1 text-[11px] text-foreground/55 truncate">
+                                                    <div className="mt-1 text-xs text-foreground/55 truncate">
                                                         → {String(preview ?? '')}
                                                     </div>
                                                 )}
@@ -832,7 +832,7 @@ export function PageBuilder({ initial, pageId }: { initial: DynamicPageConfig; p
                                                 onClick={() =>
                                                     setCardFields(cardFieldRows.filter((_, i) => i !== index))
                                                 }
-                                                className="h-9 w-9 shrink-0 inline-flex items-center justify-center rounded-lg text-foreground/50 hover:text-red-600 hover:bg-red-600/10"
+                                                className="h-9 w-9 shrink-0 inline-flex items-center justify-center rounded-lg text-foreground/50 hover:text-danger hover:bg-danger/10"
                                                 title="Remove field"
                                             >
                                                 <X className="w-3.5 h-3.5" />
@@ -859,7 +859,7 @@ export function PageBuilder({ initial, pageId }: { initial: DynamicPageConfig; p
             >
                 <div className="space-y-4">
                     {/* Search */}
-                    <div className="p-3 rounded-xl border border-border/60">
+                    <div className="p-3 rounded-lg border border-border/60">
                         <label className="flex items-center gap-2 text-sm font-medium">
                             <input
                                 type="checkbox"
@@ -935,7 +935,7 @@ export function PageBuilder({ initial, pageId }: { initial: DynamicPageConfig; p
                     </div>
 
                     {/* Sort */}
-                    <div className="p-3 rounded-xl border border-border/60">
+                    <div className="p-3 rounded-lg border border-border/60">
                         <label className="flex items-center gap-2 text-sm font-medium">
                             <input
                                 type="checkbox"
@@ -981,7 +981,7 @@ export function PageBuilder({ initial, pageId }: { initial: DynamicPageConfig; p
                     </div>
 
                     {/* Pagination */}
-                    <div className="p-3 rounded-xl border border-border/60">
+                    <div className="p-3 rounded-lg border border-border/60">
                         <label className="flex items-center gap-2 text-sm font-medium">
                             <input
                                 type="checkbox"
@@ -1038,7 +1038,7 @@ export function PageBuilder({ initial, pageId }: { initial: DynamicPageConfig; p
                     </div>
 
                     {/* Filters */}
-                    <div className="p-3 rounded-xl border border-border/60">
+                    <div className="p-3 rounded-lg border border-border/60">
                         <div className="flex items-center justify-between">
                             <span className="text-sm font-medium">Filters</span>
                             <button onClick={addFilter} className="text-xs text-primary hover:underline inline-flex items-center gap-1">
@@ -1095,7 +1095,7 @@ export function PageBuilder({ initial, pageId }: { initial: DynamicPageConfig; p
                                                     filters: config.controls.filters.filter((f) => f.id !== filter.id),
                                                 })
                                             }
-                                            className="p-2 rounded-lg text-red-500 hover:bg-red-500/10"
+                                            className="p-2 rounded-lg text-danger hover:bg-danger/10"
                                         >
                                             <Trash2 className="w-3.5 h-3.5" />
                                         </button>
@@ -1107,7 +1107,7 @@ export function PageBuilder({ initial, pageId }: { initial: DynamicPageConfig; p
 
                     {/* Stats */}
                     {scalarPaths.length > 0 && (
-                        <div className="p-3 rounded-xl border border-border/60">
+                        <div className="p-3 rounded-lg border border-border/60">
                             <div className="text-sm font-medium mb-1">Stat tiles</div>
                             <p className="text-xs text-foreground/50 mb-2">
                                 Show top-level values from the response (totals, counts) above the list.
@@ -1149,7 +1149,7 @@ export function PageBuilder({ initial, pageId }: { initial: DynamicPageConfig; p
 
             {/* Live preview */}
             {activeTab === 'preview' && previewReady && (
-                <section className="rounded-2xl border border-primary/30 bg-background/50 p-5">
+                <section className="rounded-xl border border-primary/30 bg-background/50 p-5">
                     <h2 className="font-semibold mb-4">Live preview</h2>
                     <PageRenderer config={config} />
                 </section>

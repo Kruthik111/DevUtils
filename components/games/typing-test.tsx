@@ -93,14 +93,14 @@ export function TypingTest({ onFinish }: { onFinish: (wpm: number, accuracy: num
 
       <div
         onClick={() => inputRef.current?.focus()}
-        className="font-mono text-lg leading-relaxed p-6 rounded-2xl bg-foreground/5 border border-border/50 cursor-text break-all"
+        className="font-mono text-lg leading-relaxed p-6 rounded-xl bg-foreground/5 border border-border/50 cursor-text break-all"
       >
         {[...target].map((char, i) => (
           <span
             key={i}
             className={cn(
               i >= typed.length && "text-foreground/40",
-              i < typed.length && (typed[i] === char ? "text-foreground" : "text-red-500 bg-red-500/10"),
+              i < typed.length && (typed[i] === char ? "text-foreground" : "text-danger bg-danger/10"),
               i === typed.length && !result && "border-l-2 border-primary animate-pulse"
             )}
           >
@@ -122,7 +122,7 @@ export function TypingTest({ onFinish }: { onFinish: (wpm: number, accuracy: num
         spellCheck={false}
         aria-label="Type the snippet above"
         placeholder="Start typing to begin..."
-        className="w-full h-16 px-5 rounded-xl border border-border bg-background text-foreground font-mono text-lg focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary"
+        className="w-full h-16 px-5 rounded-lg border border-border bg-background text-foreground font-mono text-lg focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary"
       />
 
       <div className="flex items-center justify-between">

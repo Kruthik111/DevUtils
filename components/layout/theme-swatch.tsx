@@ -27,14 +27,14 @@ export function ThemeSwatch({ themeKey, isActive, onClick }: ThemeSwatchProps) {
               onClick(e);
             }}
             className={cn(
-              "relative w-12 h-12 rounded-xl border-2 transition-all p-0 overflow-hidden",
-              "hover:scale-110 active:scale-95",
-              isActive ? "border-primary shadow-lg" : "border-border/50"
+              "relative w-12 h-12 rounded-lg border-2 transition-all p-0 overflow-hidden",
+              " active:scale-95",
+              isActive ? "border-primary" : "border-border/50"
             )}
           >
             <div className="w-full h-full bg-linear-to-br from-purple-400 via-pink-400 to-orange-400" />
             {isActive && (
-              <div className="absolute inset-0 rounded-xl border-2 border-primary" />
+              <div className="absolute inset-0 rounded-lg border-2 border-primary" />
             )}
           </Button>
         </TooltipTrigger>
@@ -58,9 +58,9 @@ export function ThemeSwatch({ themeKey, isActive, onClick }: ThemeSwatchProps) {
             onClick(e);
           }}
           className={cn(
-            "relative w-12 h-12 rounded-xl border-2 transition-all p-0 overflow-hidden",
-            "hover:scale-110 active:scale-95",
-            isActive ? "border-primary shadow-lg" : "border-border/50"
+            "relative w-12 h-12 rounded-lg border-2 transition-all p-0 overflow-hidden",
+            " active:scale-95",
+            isActive ? "border-primary" : "border-border/50"
           )}
         >
           <div
@@ -75,7 +75,7 @@ export function ThemeSwatch({ themeKey, isActive, onClick }: ThemeSwatchProps) {
             style={{ backgroundColor: theme.primary }}
           />
           {isActive && (
-            <div className="absolute inset-0 rounded-xl border-2 border-primary" />
+            <div className="absolute inset-0 rounded-lg border-2 border-primary" />
           )}
         </Button>
       </TooltipTrigger>

@@ -26,6 +26,7 @@ import {
   Globe,
   ListTodo,
   ChevronDown,
+  Lock,
   Search,
   Grid3x3,
   Keyboard
@@ -42,12 +43,12 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { toast } from "sonner";
-import { ThemeSelector } from "./theme-selector";
 import { useFocusHotkey } from "@/lib/use-focus-hotkey";
 
 interface NavItem {
   id: string;
   label: string;
+  description?: string;
   icon: React.ComponentType<{ className?: string }>;
   href: string;
   adminOnly?: boolean;
@@ -59,51 +60,46 @@ interface NavGroup {
   items: NavItem[];
 }
 
-const navGroups: NavGroup[] = [
+export const navGroups: NavGroup[] = [
   {
-    label: "WORKSPACE",
+    label: "Workspace",
     items: [
-      { id: "notes", label: "Notes", icon: StickyNote, href: "/notes", authRequired: true },
-      { id: "tasks", label: "Tasks", icon: ListTodo, href: "/tasks" },
+      { id: "notes", label: "Notes", description: "Encrypted notes, snippets and links in groups and tabs", icon: StickyNote, href: "/notes", authRequired: true },
+      { id: "tasks", label: "Tasks", description: "A simple to-do list with priorities", icon: ListTodo, href: "/tasks" },
     ]
   },
   {
-    label: "JSON",
+    label: "Tools",
     items: [
-      { id: "json-tools", label: "JSON Tools", icon: Braces, href: "/json-tools" },
+      { id: "json-tools", label: "JSON Tools", description: "Format, validate, minify and sort JSON; URL encode and decode", icon: Braces, href: "/json-tools" },
+      { id: "qr-generator", label: "QR Code", description: "Make and download QR codes", icon: QrCode, href: "/qr-generator" },
+      { id: "readme-preview", label: "README Preview", description: "Write Markdown and preview it live", icon: BookOpen, href: "/readme-preview" },
+      { id: "quick-share", label: "Quick Share", description: "Send files and text device to device", icon: Share2, href: "/quick-share" },
+      { id: "better-prompts", label: "Better Prompts", description: "A library of ready-to-use AI prompts", icon: Sparkles, href: "/better-prompts" },
     ]
   },
   {
     label: "API",
     items: [
-      { id: "api", label: "API", icon: Code, href: "/api", authRequired: true },
-      { id: "pages", label: "API Pages", icon: Globe, href: "/pages", authRequired: true },
-      { id: "load-test", label: "API Load Test", icon: Gauge, href: "/load-test", authRequired: true },
+      { id: "api", label: "API Tester", description: "Send HTTP requests and manage environments", icon: Code, href: "/api", authRequired: true },
+      { id: "pages", label: "API Pages", description: "Pages built from your saved API calls", icon: Globe, href: "/pages", authRequired: true },
+      { id: "load-test", label: "Load Test", description: "Fire concurrent requests and measure latency", icon: Gauge, href: "/load-test", authRequired: true },
     ]
   },
   {
-    label: "UTILITIES",
+    label: "Games",
     items: [
-      { id: "qr-generator", label: "Qr Code", icon: QrCode, href: "/qr-generator" },
-      { id: "readme-preview", label: "README Preview", icon: BookOpen, href: "/readme-preview" },
-      { id: "quick-share", label: "Quick Share", icon: Share2, href: "/quick-share" },
-      { id: "better-prompts", label: "Better Prompts", icon: Sparkles, href: "/better-prompts" },
+      { id: "tic-tac-toe", label: "Tic-tac-toe", description: "Play and climb the leaderboard", icon: Grid3x3, href: "/games/tic-tac-toe" },
+      { id: "typing-test", label: "Typing Test", description: "Measure your typing speed", icon: Keyboard, href: "/games/typing-test" },
     ]
   },
   {
-    label: "GAMES",
+    // Profile lives in the avatar menu
+    label: "More",
     items: [
-      { id: "tic-tac-toe", label: "Tic-tac-toe", icon: Grid3x3, href: "/games/tic-tac-toe" },
-      { id: "typing-test", label: "Typing Test", icon: Keyboard, href: "/games/typing-test" },
-    ]
-  },
-  {
-    label: "COMMUNITY",
-    items: [
-      { id: "feedback", label: "Feedback", icon: MessageSquare, href: "/feedback", authRequired: true },
+      { id: "feedback", label: "Feedback", description: "Report a bug or suggest a tool", icon: MessageSquare, href: "/feedback", authRequired: true },
       { id: "admin-users", label: "Users", icon: Shield, href: "/admin/users", adminOnly: true, authRequired: true },
       { id: "admin-notifications", label: "Notifications", icon: Bell, href: "/admin/notifications", adminOnly: true, authRequired: true },
-      { id: "profile", label: "Profile", icon: User, href: "/profile", authRequired: true },
     ]
   }
 ];
@@ -133,8 +129,6 @@ export function Sidebar() {
 
   const renderNavItems = (items: NavItem[], mobile = false) => {
     return items.map((item) => {
-      if (item.adminOnly && !isAdmin) return null;
-
       const Icon = item.icon;
       const isActive = pathname === item.href;
 
@@ -153,18 +147,19 @@ export function Sidebar() {
             }
           }}
           className={cn(
-            "relative flex items-center gap-3 transition-all duration-300 ease-in-out px-4 py-3 rounded-2xl mx-2",
+            "relative flex items-center gap-3 transition-colors px-3 py-2 rounded-lg mx-3",
+            isCollapsed && !mobile && "justify-center px-0",
             isActive 
-              ? "bg-primary/10 text-primary font-bold" 
+              ? "bg-primary/10 text-primary font-semibold" 
               : "text-foreground hover:bg-foreground/5"
           )}
         >
-          <Icon className={cn("w-5 h-5 shrink-0 transition-transform duration-300", isActive && "scale-110")} />
+          <Icon className="w-[18px] h-[18px] shrink-0" />
           {(!isCollapsed || mobile) && (
-            <span className="text-sm tracking-tight">{item.label}</span>
+            <span className="text-sm flex-1">{item.label}</span>
           )}
-          {isActive && (
-            <div className="absolute left-0 w-1 h-4 bg-primary rounded-full" />
+          {item.authRequired && status === "unauthenticated" && (!isCollapsed || mobile) && (
+            <Lock className="w-3.5 h-3.5 text-foreground/40" aria-label="Sign in required" />
           )}
         </Link>
       );
@@ -174,7 +169,7 @@ export function Sidebar() {
           <Tooltip key={item.id}>
             <TooltipTrigger asChild>{content}</TooltipTrigger>
             <TooltipContent side="right">
-              <p className="font-bold">{item.label}</p>
+              <p>{item.label}</p>
             </TooltipContent>
           </Tooltip>
         );
@@ -188,11 +183,12 @@ export function Sidebar() {
   useFocusHotkey("L", "[data-menu-search]", () => setIsCollapsed(false));
 
   const q = query.trim().toLowerCase();
-  const visibleGroups = q
-    ? navGroups
-        .map((g) => ({ ...g, items: g.items.filter((i) => i.label.toLowerCase().includes(q)) }))
-        .filter((g) => g.items.length > 0)
-    : navGroups;
+  const visibleGroups = navGroups
+    .map((g) => ({
+      ...g,
+      items: g.items.filter((i) => (isAdmin || !i.adminOnly) && (!q || i.label.toLowerCase().includes(q))),
+    }))
+    .filter((g) => g.items.length > 0);
 
   const renderSearch = (mobile = false) => (
     <div className={cn("px-4 pb-2", mobile ? "px-6" : "")}>
@@ -201,10 +197,10 @@ export function Sidebar() {
         <input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search menu... (Shift+L)"
+          placeholder="Search tools (Shift+L)"
           aria-label="Search menu"
           data-menu-search
-          className="w-full pl-9 pr-3 py-2 text-sm rounded-xl bg-foreground/5 border border-border/50 outline-hidden focus:border-primary/50 placeholder:text-foreground/40"
+          className="w-full pl-9 pr-3 py-2 text-sm rounded-lg bg-foreground/5 border border-border/50 outline-hidden focus:border-primary/50 placeholder:text-foreground/40"
         />
       </div>
     </div>
@@ -215,9 +211,9 @@ export function Sidebar() {
     const showHeader = group.label && (mobile || !isCollapsed);
 
     return (
-      <div key={idx} className="space-y-1">
+      <div key={idx} className="space-y-0.5">
         {!mobile && isCollapsed && idx > 0 && (
-          <div className="mx-6 mb-3 border-t border-border/50" />
+          <div className="mx-4 mb-3 border-t border-border/50" />
         )}
         {showHeader && (
           <button
@@ -229,9 +225,9 @@ export function Sidebar() {
               )
             }
             aria-expanded={expanded}
-            className="w-full flex items-center justify-between px-7 pb-2 text-foreground/60 hover:text-foreground transition-colors"
+            className="w-full flex items-center justify-between px-6 pb-1 text-foreground/50 hover:text-foreground transition-colors"
           >
-            <span className="text-[10px] font-black uppercase tracking-[0.2em]">
+            <span className="text-xs font-medium">
               {group.label}
             </span>
             <ChevronDown
@@ -252,7 +248,7 @@ export function Sidebar() {
       {/* Mobile Backdrop */}
       {isMobileSidebarOpen && (
         <div
-          className="fixed inset-0 bg-black/80 backdrop-blur-md z-40 md:hidden"
+          className="fixed inset-0 bg-black/80 backdrop-blur-sm z-40 md:hidden"
           onClick={() => setIsMobileSidebarOpen(false)}
         />
       )}
@@ -260,24 +256,22 @@ export function Sidebar() {
       {/* Desktop Sidebar */}
       <aside
         className={cn(
-          "hidden md:flex fixed left-0 top-0 h-screen transition-all duration-500 ease-in-out",
-          isCollapsed ? "w-20" : "w-64"
+          "hidden md:flex fixed left-0 top-0 h-screen transition-[width] duration-200 ease-out",
+          isCollapsed ? "w-16" : "w-64"
         )}
         style={{ zIndex: 100 }}
       >
         <div className="h-full w-full bg-background border-r border-border flex flex-col overflow-hidden">
           {/* Brand Logo */}
-          <div className={cn("p-6 flex items-center gap-3", isCollapsed && "justify-center")}>
-            <div className="w-10 h-10 rounded-xl overflow-hidden shrink-0 border border-border/50">
-              <img src="/logo-sm.webp" width={40} height={40} alt="DevUtils Logo" className="w-full h-full object-contain" />
+          <div className={cn("px-4 h-14 flex items-center gap-3", isCollapsed && "justify-center")}>
+            <div className="w-8 h-8 rounded-lg overflow-hidden shrink-0 border border-border/50">
+              <img src="/logo-sm.webp" width={32} height={32} alt="DevUtils Logo" className="w-full h-full object-contain" />
             </div>
             {!isCollapsed && (
               <>
-                <div className="flex flex-col flex-1 min-w-0">
-                  <span className="text-sm font-black text-foreground uppercase tracking-tighter leading-none">
-                    DevUtils
-                  </span>
-                </div>
+                <Link href="/" className="flex-1 min-w-0 text-base font-semibold text-foreground leading-none hover:text-primary transition-colors">
+                  DevUtils
+                </Link>
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <button
@@ -289,7 +283,7 @@ export function Sidebar() {
                     </button>
                   </TooltipTrigger>
                   <TooltipContent side="right">
-                    <p className="font-bold">Collapse sidebar (Ctrl+B)</p>
+                    <p>Collapse sidebar (Ctrl+B)</p>
                   </TooltipContent>
                 </Tooltip>
               </>
@@ -308,7 +302,7 @@ export function Sidebar() {
                   </button>
                 </TooltipTrigger>
                 <TooltipContent side="right">
-                  <p className="font-bold">Expand sidebar (Ctrl+B)</p>
+                  <p>Expand sidebar (Ctrl+B)</p>
                 </TooltipContent>
               </Tooltip>
             </div>
@@ -316,7 +310,7 @@ export function Sidebar() {
 
           {/* Nav Groups */}
           {!isCollapsed && renderSearch()}
-          <div className="flex-1 overflow-y-auto py-4 space-y-6 custom-scrollbar">
+          <div className="flex-1 overflow-y-auto py-3 space-y-5 custom-scrollbar">
             {visibleGroups.map((group, idx) => renderGroup(group, idx))}
             {visibleGroups.length === 0 && !isCollapsed && (
               <p className="px-7 text-xs text-foreground/50">No matches</p>
@@ -324,25 +318,32 @@ export function Sidebar() {
           </div>
 
           {/* User Profile */}
-          <div className="p-4 bg-secondary/50 border-t border-border mt-auto">
-            <div className="mb-4">
-              <ThemeSelector collapsed={isCollapsed} />
-            </div>
-            <div className={cn("flex items-center gap-3", isCollapsed && "justify-center")}>
-              <div className="w-10 h-10 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center text-primary text-xs font-black shadow-inner">
-                {session?.user?.name?.charAt(0) || 'U'}
-              </div>
-              {!isCollapsed && (
-                <div className="flex-1 min-w-0">
-                  <div className="text-xs font-black text-foreground truncate uppercase">
-                    {session?.user?.name || 'User'}
-                  </div>
-                  <div className="text-[10px] text-foreground/60 truncate font-bold">
-                    {session?.user?.email}
-                  </div>
+          <div className="p-4 border-t border-border mt-auto">
+            {session?.user ? (
+              <Link
+                href="/profile"
+                className={cn("flex items-center gap-3 rounded-lg hover:bg-foreground/5 transition-colors -m-2 p-2", isCollapsed && "justify-center")}
+              >
+                <div className="w-8 h-8 shrink-0 rounded-full bg-primary/10 flex items-center justify-center text-primary text-xs font-semibold">
+                  {session.user.name?.charAt(0) || 'U'}
                 </div>
-              )}
-            </div>
+                {!isCollapsed && (
+                  <div className="flex-1 min-w-0">
+                    <div className="text-sm font-medium text-foreground truncate">{session.user.name || 'User'}</div>
+                    <div className="text-xs text-foreground/60 truncate">{session.user.email}</div>
+                  </div>
+                )}
+              </Link>
+            ) : status === "unauthenticated" ? (
+              <Button asChild size={isCollapsed ? "icon" : "default"} className="w-full">
+                <Link href="/signin" aria-label="Sign in">
+                  <User className="w-4 h-4" />
+                  {!isCollapsed && "Sign in"}
+                </Link>
+              </Button>
+            ) : (
+              <div className="h-8" />
+            )}
           </div>
         </div>
       </aside>
@@ -350,7 +351,7 @@ export function Sidebar() {
       {/* Mobile Sidebar */}
       {isMobileSidebarOpen && (
         <aside
-          className="fixed left-0 top-0 h-full w-72 z-50 md:hidden bg-background border-r border-border shadow-2xl overflow-hidden flex flex-col"
+          className="fixed left-0 top-0 h-full w-72 z-50 md:hidden bg-background border-r border-border shadow-lg overflow-hidden flex flex-col"
         >
           {/* Header */}
           <div className="p-6 border-b border-border flex items-center justify-between">
@@ -359,7 +360,7 @@ export function Sidebar() {
                 <img src="/logo-sm.webp" width={32} height={32} alt="Logo" className="w-full h-full object-contain" />
               </div>
               <div className="flex flex-col">
-                <span className="text-xs font-black text-foreground uppercase tracking-tighter">DevUtils</span>
+                <span className="text-base font-semibold text-foreground">DevUtils</span>
               </div>
             </div>
             <Button aria-label="Close sidebar"
@@ -383,18 +384,15 @@ export function Sidebar() {
           {/* Mobile User Footer */}
           {session?.user && (
             <div className="p-6 border-t border-border bg-secondary/50 mt-auto">
-              <div className="mb-6">
-                <ThemeSelector />
-              </div>
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center text-primary text-xs font-black">
+                <div className="w-8 h-8 shrink-0 rounded-full bg-primary/10 flex items-center justify-center text-primary text-xs font-semibold">
                   {session.user.name?.charAt(0) || 'U'}
                 </div>
                 <div className="flex-1 min-w-0 text-left">
-                  <div className="text-xs font-black text-foreground uppercase">
+                  <div className="text-sm font-medium text-foreground truncate">
                     {session.user.name || 'User'}
                   </div>
-                  <div className="text-[10px] text-foreground/60 font-bold">
+                  <div className="text-xs text-foreground/60 truncate">
                     {session.user.email}
                   </div>
                 </div>

@@ -29,15 +29,17 @@ const pageTitles: [string, string][] = [
   ["/json-tools", "JSON Tools"],
   ["/qr-generator", "QR Code"],
   ["/quick-share", "Quick Share"],
-  ["/api-builder", "API Builder"],
-  ["/api", "API"],
+  ["/api", "API Tester"],
+  ["/pages", "API Pages"],
+  ["/load-test", "Load Test"],
+  ["/games/tic-tac-toe", "Tic-tac-toe"],
+  ["/games/typing-test", "Typing Test"],
   ["/better-prompts", "Better Prompts"],
   ["/readme-preview", "README Preview"],
   ["/feedback", "Feedback"],
   ["/admin/users", "Users"],
   ["/admin/notifications", "Notifications"],
   ["/profile", "Profile"],
-  ["/settings", "Settings"],
 ];
 
 export function Navbar() {
@@ -100,7 +102,7 @@ export function Navbar() {
     <TooltipProvider>
       <nav 
         className={cn(
-          "fixed top-0 left-0 right-0 bg-background/95 backdrop-blur-xl border-b border-border z-40 flex items-center justify-between px-3 md:px-6 h-14 transition-all duration-500 ease-in-out",
+          "fixed top-0 left-0 right-0 bg-background/95 backdrop-blur-sm border-b border-border z-40 flex items-center justify-between px-3 md:px-6 h-14 transition-[left] duration-200 ease-out",
           isCollapsed ? "md:left-16" : "md:left-64"
         )}
       >
@@ -119,10 +121,10 @@ export function Navbar() {
           
           {/* Current page name */}
           <div className="flex items-center gap-2">
-            <div className="w-7 h-7 rounded overflow-hidden border border-border/50 flex items-center justify-center">
+            <div className="md:hidden w-7 h-7 rounded overflow-hidden border border-border/50 flex items-center justify-center">
               <img src="/logo-sm.webp" width={28} height={28} alt="DevUtils" className="w-full h-full object-contain" />
             </div>
-            <span className="text-lg font-bold text-foreground">{pageTitle}</span>
+            <span className="text-base font-semibold text-foreground">{pageTitle}</span>
           </div>
         </div>
 
@@ -178,13 +180,13 @@ export function Navbar() {
                 variant="ghost"
                 size="icon"
                 onClick={() => setShowProfileMenu(!showProfileMenu)}
-                className="w-8 h-8 rounded-full bg-linear-to-br from-orange-400 to-pink-500 text-white text-xs font-semibold hover:ring-2 hover:ring-foreground/20"
+                className="w-8 h-8 rounded-full bg-primary/10 text-primary text-xs font-semibold hover:ring-2 hover:ring-foreground/20"
               >
                 {session.user.name?.charAt(0) || 'U'}
               </Button>
               
               {showProfileMenu && (
-                <div className="absolute right-0 top-full mt-2 w-48 bg-background border border-border/50 rounded-lg shadow-xl z-50 py-2 animate-in fade-in zoom-in duration-100">
+                <div className="absolute right-0 top-full mt-2 w-48 bg-background border border-border/50 rounded-lg shadow-lg z-50 py-2 animate-in fade-in zoom-in duration-100">
                   <Button
                     variant="ghost"
                     onClick={() => {
@@ -202,7 +204,7 @@ export function Navbar() {
                       setShowLogoutConfirm(true);
                       setShowProfileMenu(false);
                     }}
-                    className="w-full justify-start px-4 h-10 text-red-500 hover:text-red-500"
+                    className="w-full justify-start px-4 h-10 text-danger hover:text-danger"
                   >
                     <LogOut className="w-4 h-4" />
                     <span className="text-sm">Sign Out</span>
@@ -220,20 +222,20 @@ export function Navbar() {
         <>
           {/* Backdrop */}
           <div
-            className="fixed inset-0 bg-black/50 backdrop-blur-md z-100"
+            className="fixed inset-0 bg-black/50 backdrop-blur-sm z-100"
             onClick={() => setShowThemeMenu(false)}
           />
           {/* Modal Content */}
           <div className="fixed inset-0 flex items-center justify-center p-4 pointer-events-none z-101">
             <div
-              className="bg-background/95 backdrop-blur-xl border border-border/50 rounded-3xl shadow-2xl w-full max-w-md max-h-[calc(100vh-2rem)] flex flex-col overflow-hidden pointer-events-auto"
+              className="bg-background/95 border border-border/50 rounded-xl w-full max-w-md max-h-[calc(100vh-2rem)] flex flex-col overflow-hidden pointer-events-auto"
               style={{
                 maxHeight: 'calc(100vh - 2rem)',
                 margin: 'auto'
               }}
             >
               <div className="flex items-center justify-between p-6 border-b border-border/50">
-                <h3 className="text-lg font-bold">Theme</h3>
+                <h3 className="text-lg font-semibold">Theme</h3>
                 <Button aria-label="Close"
                   variant="ghost"
                   size="icon"
@@ -294,7 +296,7 @@ export function Navbar() {
         message="Are you sure you want to sign out?"
         onConfirm={() => {
           clearNotesCache(); // don't leave plaintext notes in localStorage
-          signOut({ callbackUrl: "/login" });
+          signOut({ callbackUrl: "/signin" });
           setShowLogoutConfirm(false);
         }}
         onCancel={() => setShowLogoutConfirm(false)}

@@ -40,17 +40,17 @@ export function SnippetNote({ content, copyMode }: SnippetNoteProps) {
 
     return (
         <div
-            className={`group relative flex items-start gap-3 p-3 rounded-lg bg-purple-500/10 border transition-all ${isGlowing
-                    ? 'border-purple-500 shadow-lg shadow-purple-500/20'
-                    : 'border-purple-500/20 hover:border-purple-500/40'
+            className={`group relative flex items-start gap-3 p-3 rounded-lg bg-primary/10 border transition-all ${isGlowing
+                    ? 'border-primary'
+                    : 'border-primary/20 hover:border-primary/40'
                 } ${copyMode === 'active' ? 'cursor-pointer' : ''}`}
             onClick={handleClick}
         >
          {
              copyMode === 'active' ? (
-                 <Zap className="w-4 h-4 text-purple-500 flex-shrink-0 mt-0.5" />
+                 <Zap className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
             ) : (
-                <Code className="w-4 h-4 text-purple-500 flex-shrink-0 mt-0.5" />
+                <Code className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
             )
          }   
             <pre className="flex-1 text-xs md:text-sm font-mono whitespace-pre-wrap break-words text-foreground/90 min-w-0 overflow-x-auto">
@@ -61,18 +61,18 @@ export function SnippetNote({ content, copyMode }: SnippetNoteProps) {
                     variant="ghost"
                     size="icon"
                     onClick={handleCopy}
-                    className="h-8 w-8 text-purple-500 hover:bg-purple-500/20"
+                    className="h-8 w-8 text-primary hover:bg-primary/20"
                     title="Copy snippet"
                 >
                     {copied ? (
-                        <Check className="w-4 h-4 text-green-500" />
+                        <Check className="w-4 h-4 text-success" />
                     ) : (
                         <Copy className="w-4 h-4" />
                     )}
                 </Button>
             )}
             {copyMode === 'active' && copied && (
-                <Check className="w-4 h-4 text-green-500" />
+                <Check className="w-4 h-4 text-success" />
             )}
         </div>
     );

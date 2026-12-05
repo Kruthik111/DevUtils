@@ -58,15 +58,15 @@ export function AddNoteModal({
         <div className="fixed inset-0 z-100 flex items-center justify-center p-4">
             {/* Backdrop */}
             <div
-                className="absolute inset-0 bg-black/50 backdrop-blur-md"
+                className="absolute inset-0 bg-black/50 backdrop-blur-sm"
                 onClick={onCancel}
             />
 
             {/* Modal */}
-            <div className="relative bg-background border border-border/50 rounded-2xl shadow-2xl max-w-2xl w-full max-h-[80vh] overflow-hidden animate-in fade-in zoom-in duration-200 flex flex-col">
+            <div className="relative bg-background border border-border/50 rounded-xl max-w-2xl w-full max-h-[80vh] overflow-hidden animate-in fade-in zoom-in duration-200 flex flex-col">
                 {/* Header */}
                 <div className="flex items-center justify-between px-6 py-4 border-b border-border/30">
-                    <h2 className="text-xl font-bold">Add New Note</h2>
+                    <h2 className="text-xl font-semibold">Add New Note</h2>
                     <Button aria-label="Close"
                         variant="ghost"
                         size="icon"

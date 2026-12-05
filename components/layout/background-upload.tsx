@@ -1,5 +1,6 @@
 "use client";
 
+import { toast } from "sonner";
 import { useState, useEffect } from "react";
 import { Image as ImageIcon, X } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -47,7 +48,7 @@ export function BackgroundUpload({ onClose }: BackgroundUploadProps) {
         localStorage.setItem(BACKGROUND_KEY, path);
       };
       img.onerror = () => {
-        alert("Invalid image path. Please check the URL or file path.");
+        toast.error("Invalid image path. Please check the URL or file path.");
         setPreviewUrl(null);
       };
       img.src = path;
@@ -94,7 +95,7 @@ export function BackgroundUpload({ onClose }: BackgroundUploadProps) {
             onChange={(e) => setBackgroundPath(e.target.value)}
             placeholder="Enter image URL or file path"
             className={cn(
-              "flex-1 px-3 py-2 rounded-xl text-sm",
+              "flex-1 px-3 py-2 rounded-lg text-sm",
               "bg-background/50 border border-border/50",
               "focus:outline-none focus:border-primary",
               "placeholder:text-foreground/60"
@@ -110,7 +111,7 @@ export function BackgroundUpload({ onClose }: BackgroundUploadProps) {
         <button
           onClick={handleApply}
           className={cn(
-            "w-full px-4 py-2 rounded-xl text-sm font-medium",
+            "w-full px-4 py-2 rounded-lg text-sm font-medium",
             "bg-primary text-background",
             "hover:bg-primary/90 transition-all"
           )}
@@ -120,21 +121,21 @@ export function BackgroundUpload({ onClose }: BackgroundUploadProps) {
 
         {previewUrl && (
           <>
-            <div className="relative w-full h-32 rounded-xl overflow-hidden border border-border/50">
+            <div className="relative w-full h-32 rounded-lg overflow-hidden border border-border/50">
               <img
                 src={previewUrl}
                 alt="Background preview"
                 className="w-full h-full object-cover"
                 onError={() => {
                   setPreviewUrl(null);
-                  alert("Failed to load image. Please check the path.");
+                  toast.error("Failed to load image. Please check the path.");
                 }}
               />
             </div>
             <button
               onClick={removeBackground}
               className={cn(
-                "w-full px-4 py-2 rounded-xl",
+                "w-full px-4 py-2 rounded-lg",
                 "bg-destructive/10 hover:bg-destructive/20 border border-destructive/20",
                 "transition-all text-sm font-medium text-destructive"
               )}

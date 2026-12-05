@@ -47,18 +47,18 @@ export function TodoNote({ content, completed, copyMode, onToggle }: TodoNotePro
 
     return (
         <div
-            className={`group relative flex items-start gap-3 p-3 rounded-lg bg-green-500/10 border transition-all ${isGlowing
-                    ? 'border-green-500 shadow-lg shadow-green-500/20'
-                    : 'border-green-500/20 hover:border-green-500/40'
+            className={`group relative flex items-start gap-3 p-3 rounded-lg bg-success/10 border transition-all ${isGlowing
+                    ? 'border-success'
+                    : 'border-success/20 hover:border-success/40'
                 } ${copyMode === 'active' && !completed ? 'cursor-pointer' : ''}`}
             onClick={handleClick}
             onDoubleClick={handleToggle}
         >
             <span onClick={handleToggle}>
             {completed ? (
-                <CheckSquare className="w-5 h-5 text-green-500 shrink-0 mt-0.5" />
+                <CheckSquare className="w-5 h-5 text-success shrink-0 mt-0.5" />
             ) : (
-                <Square className="w-5 h-5 text-green-500 shrink-0 mt-0.5" />
+                <Square className="w-5 h-5 text-success shrink-0 mt-0.5" />
             )}
             </span>
             <span
@@ -72,7 +72,7 @@ export function TodoNote({ content, completed, copyMode, onToggle }: TodoNotePro
                     variant="ghost"
                     size="icon"
                     onClick={handleCopy}
-                    className="h-8 w-8 text-green-500 hover:bg-green-500/20"
+                    className="h-8 w-8 text-success hover:bg-success/20"
                     title="Copy todo"
                 >
                     {copied ? (
@@ -83,7 +83,7 @@ export function TodoNote({ content, completed, copyMode, onToggle }: TodoNotePro
                 </Button>
             )}
             {copyMode === 'active' && copied && (
-                <Check className="w-4 h-4 text-green-500 shrink-0" />
+                <Check className="w-4 h-4 text-success shrink-0" />
             )}
         </div>
     );

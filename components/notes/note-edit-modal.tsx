@@ -120,10 +120,10 @@ export function NoteEditModal({
             <div className="fixed inset-0 bg-black/40 backdrop-blur-sm z-100" onClick={onCancel} />
             
             {/* Modal */}
-            <div className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-3xl max-h-[80vh] p-4 z-100 bg-background border border-border/50 rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-200 flex flex-col">
+            <div className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-3xl max-h-[80vh] p-4 z-100 bg-background border border-border/50 rounded-xl shadow-lg overflow-hidden animate-in fade-in zoom-in duration-200 flex flex-col">
                 {/* Header */}
                 <div className="flex items-center justify-between px-6 py-4 border-b border-border/30">
-                    <h2 className="text-xl font-bold">Edit Note</h2>
+                    <h2 className="text-xl font-semibold">Edit Note</h2>
                     <Button aria-label="Close"
                         variant="ghost"
                         size="icon"
@@ -171,16 +171,16 @@ export function NoteEditModal({
                                         disabled={isUsed}
                                         title={isUsed ? `Pin ${p} is already taken` : `Pin to position ${p}`}
                                         className={cn(
-                                            "relative w-14 h-14 rounded-2xl p-0 flex flex-col items-center justify-center",
-                                            isActive && "shadow-lg shadow-primary/30 scale-105",
+                                            "relative w-14 h-14 rounded-xl p-0 flex flex-col items-center justify-center",
+                                            isActive && " scale-105",
                                             isUsed && "opacity-50 cursor-not-allowed"
                                         )}
                                     >
                                         <Pin className={cn("w-5 h-5 mb-1", isActive ? "fill-current" : "")} />
-                                        <span className="text-[10px] font-black uppercase tracking-widest">{p}</span>
+                                        <span className="text-xs font-semibold ">{p}</span>
                                         {isUsed && (
                                             <div className="absolute inset-0 flex items-center justify-center rotate-45 pointer-events-none">
-                                                <div className="w-full h-px bg-red-500/30" />
+                                                <div className="w-full h-px bg-danger/30" />
                                             </div>
                                         )}
                                     </Button>
@@ -194,18 +194,18 @@ export function NoteEditModal({
                                         setPin(null);
                                         setPinError('');
                                     }}
-                                    className="w-14 h-14 rounded-2xl p-0 border-dashed hover:border-red-500/50 hover:bg-red-500/5 hover:text-red-500 flex flex-col items-center justify-center group"
+                                    className="w-14 h-14 rounded-xl p-0 border-dashed hover:border-danger/50 hover:bg-danger/5 hover:text-danger flex flex-col items-center justify-center group"
                                     title="Remove Pin"
                                 >
                                     <PinOff className="w-5 h-5 mb-1 opacity-50 group-hover:opacity-100" />
-                                    <span className="text-[10px] font-black uppercase tracking-widest opacity-50 group-hover:opacity-100">Clear</span>
+                                    <span className="text-xs font-semibold opacity-50 group-hover:opacity-100">Clear</span>
                                 </Button>
                             )}
                         </div>
                         {pinError && (
-                            <p className="mt-2 text-xs text-red-500 font-medium px-1 animate-in fade-in slide-in-from-top-1">{pinError}</p>
+                            <p className="mt-2 text-xs text-danger font-medium px-1 animate-in fade-in slide-in-from-top-1">{pinError}</p>
                         )}
-                        <p className="mt-3 text-[10px] text-foreground/60 font-medium uppercase tracking-widest">
+                        <p className="mt-3 text-xs text-foreground/60 font-medium ">
                             {pin != null ? `Selected: Position ${pin}` : "Select a position to pin this note to the top of your list"}
                         </p>
                     </div>
@@ -236,7 +236,7 @@ export function NoteEditModal({
                                         variant="ghost"
                                         size="icon"
                                         onClick={() => handleDeleteBlock(block.id)}
-                                        className="hover:bg-red-500/20 text-red-500"
+                                        className="hover:bg-danger/20 text-danger"
                                         title="Delete block"
                                     >
                                         <Trash2 className="w-4 h-4" />
@@ -277,7 +277,7 @@ export function NoteEditModal({
                                         variant={newBlockCopyMode === mode ? 'default' : 'outline'}
                                         size="sm"
                                         onClick={() => setNewBlockCopyMode(mode)}
-                                        className="capitalize h-7 px-3 text-[10px]"
+                                        className="capitalize h-7 px-3 text-xs"
                                     >
                                         {mode}
                                     </Button>

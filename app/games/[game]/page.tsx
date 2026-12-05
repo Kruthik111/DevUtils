@@ -5,7 +5,6 @@ import Link from "next/link";
 import { notFound, useParams } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { Grid3x3, Keyboard } from "lucide-react";
-import { motion } from "framer-motion";
 import { toast } from "sonner";
 import { TicTacToe } from "@/components/games/tic-tac-toe";
 import { TypingTest } from "@/components/games/typing-test";
@@ -43,18 +42,18 @@ export default function GamePage() {
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-6">
-      <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="flex items-center gap-3 mb-6">
-        <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-primary shadow-lg shadow-primary/20">
+      <div className="flex items-center gap-3 mb-6">
+        <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-primary">
           <Icon className="w-5 h-5 text-primary-foreground" />
         </div>
         <div>
-          <h1 className="text-xl font-bold text-foreground leading-tight">{game.title}</h1>
+          <h1 className="text-xl font-semibold text-foreground leading-tight">{game.title}</h1>
           <p className="text-sm text-foreground/60">Take a break. Climb the leaderboard.</p>
         </div>
-      </motion.div>
+      </div>
 
       <div className="grid lg:grid-cols-[1fr_360px] gap-6">
-        <div className="bg-background/80 backdrop-blur-xl border border-border/50 rounded-2xl shadow-xl p-6 md:p-8">
+        <div className="bg-background/80 border border-border/50 rounded-xl p-6 md:p-8">
           <p className="text-sm text-foreground/50 text-center mb-6">
             {game.hint}
             {status === "unauthenticated" && (

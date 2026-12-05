@@ -25,7 +25,7 @@ export function EncryptionNotice() {
             role="status"
             className="flex items-center gap-3 mb-3 px-3 py-2 rounded-lg border border-primary/40 bg-primary/10 text-sm text-foreground"
         >
-            <span className="shrink-0 px-2 py-0.5 rounded-full bg-primary text-primary-foreground text-[10px] font-bold tracking-wider">
+            <span className="shrink-0 px-2 py-0.5 rounded-full bg-primary text-primary-foreground text-xs font-semibold ">
                 NEW
             </span>
             <Lock className="w-4 h-4 text-primary shrink-0" />

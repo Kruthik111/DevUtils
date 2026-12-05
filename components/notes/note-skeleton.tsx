@@ -11,8 +11,8 @@ export function NoteSkeleton({ viewMode = 'grid' }: NoteSkeletonProps) {
   return (
     <div className="group relative">
       <div className={cn(
-        "bg-background/80 backdrop-blur-xl border border-border/30 overflow-hidden relative",
-        viewMode === 'grid' ? "rounded-xl md:rounded-2xl" : "rounded-lg"
+        "bg-background/80 border border-border/30 overflow-hidden relative",
+        viewMode === 'grid' ? "rounded-lg md:rounded-xl" : "rounded-lg"
       )}>
         {/* Header */}
         <div className="flex items-center justify-between px-3 py-3 border-b border-border/20">

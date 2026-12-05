@@ -97,14 +97,14 @@ export function ThemeCustomizer({ onOpen, isOpen: controlledIsOpen, onClose }: T
             variant="ghost"
             onClick={handleOpen}
             className={cn(
-              "relative w-12 h-12 rounded-xl border-2 transition-all p-0 overflow-hidden",
-              "hover:scale-110 active:scale-95",
-              theme === "custom" ? "border-primary shadow-lg" : "border-border/50"
+              "relative w-12 h-12 rounded-lg border-2 transition-all p-0 overflow-hidden",
+              " active:scale-95",
+              theme === "custom" ? "border-primary" : "border-border/50"
             )}
           >
-            <div className="w-full h-full from-purple-400 via-pink-400 to-orange-400" />
+            <div className="w-full h-full from-primary via-primary to-warning" />
             {theme === "custom" && (
-              <div className="absolute inset-0 rounded-xl border-2 border-primary" />
+              <div className="absolute inset-0 rounded-lg border-2 border-primary" />
             )}
           </Button>
         </TooltipTrigger>
@@ -115,7 +115,7 @@ export function ThemeCustomizer({ onOpen, isOpen: controlledIsOpen, onClose }: T
 
       {isOpen && (
         <div
-          className="fixed inset-0 flex items-center justify-center bg-black/50 backdrop-blur-md p-4 z-[100]"
+          className="fixed inset-0 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4 z-[100]"
           style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0 }}
           onClick={(e) => {
             if (e.target === e.currentTarget) {
@@ -128,7 +128,7 @@ export function ThemeCustomizer({ onOpen, isOpen: controlledIsOpen, onClose }: T
           }}
         >
           <div
-            className="bg-background/95 backdrop-blur-xl border border-border/50 rounded-3xl shadow-2xl w-full max-w-md max-h-[calc(100vh-2rem)] flex flex-col overflow-hidden relative z-[101]"
+            className="bg-background/95 backdrop-blur-sm border border-border/50 rounded-xl shadow-lg w-full max-w-md max-h-[calc(100vh-2rem)] flex flex-col overflow-hidden relative z-[101]"
             style={{
               maxHeight: 'calc(100vh - 2rem)',
               margin: 'auto'
@@ -136,7 +136,7 @@ export function ThemeCustomizer({ onOpen, isOpen: controlledIsOpen, onClose }: T
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between p-6 border-b border-border/50">
-              <h3 className="text-lg font-bold">Custom Theme</h3>
+              <h3 className="text-lg font-semibold">Custom Theme</h3>
               <Button aria-label="Close"
                 variant="ghost"
                 size="icon"

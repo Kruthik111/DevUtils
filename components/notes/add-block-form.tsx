@@ -64,7 +64,7 @@ export function AddBlockForm({ onAdd, onCancel }: AddBlockFormProps) {
                             variant={copyMode === mode ? 'default' : 'outline'}
                             size="sm"
                             onClick={() => setCopyMode(mode)}
-                            className="capitalize h-7 px-3 text-[10px]"
+                            className="capitalize h-7 px-3 text-xs"
                         >
                             {mode}
                         </Button>
