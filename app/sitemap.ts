@@ -1,10 +1,10 @@
 import type { MetadataRoute } from "next";
+import { siteUrl } from "@/lib/seo";
 
-export const baseUrl =
-  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") || "https://devutils.vercel.app";
+export const baseUrl = siteUrl;
 
 // Public pages only — anything behind auth is left out
-const routes = ["", "/json-tools", "/qr-generator", "/quick-share", "/tasks", "/better-prompts", "/readme-preview"];
+const routes = ["", "/json-tools", "/qr-generator", "/quick-share", "/tasks", "/better-prompts", "/readme-preview", "/games/tic-tac-toe", "/games/typing-test"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return routes.map((route) => ({

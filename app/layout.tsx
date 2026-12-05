@@ -8,6 +8,7 @@ import { ThemeSync } from "@/components/providers/theme-sync";
 import { Toaster } from "sonner";
 import Script from "next/script";
 import { NotesProvider } from "@/components/providers/notes-provider";
+import { siteUrl } from "@/lib/seo";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -20,6 +21,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  applicationName: "DevUtils",
+  category: "technology",
   title: {
     default: "DevUtils – Free Online Developer Tools",
     template: "%s | DevUtils",
@@ -33,7 +37,28 @@ export const metadata: Metadata = {
     "QR code generator",
     "markdown preview",
     "online dev utils",
+    "JSON stringify",
+    "task manager",
+    "developer notes",
   ],
+  robots: { index: true, follow: true },
+  openGraph: {
+    title: "DevUtils – Free Online Developer Tools",
+    description:
+      "JSON formatter, URL decoder, QR code generator, README preview, notes, task manager and more, free in your browser.",
+    url: "/",
+    siteName: "DevUtils",
+    type: "website",
+    locale: "en_US",
+    images: [{ url: "/appdesktoppreview.png", alt: "DevUtils – developer tools" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "DevUtils – Free Online Developer Tools",
+    description:
+      "JSON formatter, URL decoder, QR code generator, README preview, notes, task manager and more.",
+    images: ["/appdesktoppreview.png"],
+  },
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,

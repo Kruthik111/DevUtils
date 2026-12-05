@@ -1,29 +1,22 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-    title: "README Preview – Online Markdown Editor & Previewer",
+export const metadata = pageMetadata({
+    title: "README Preview – Online Markdown Editor & Live Previewer",
     description:
-        "Free online README and markdown previewer. Write GitHub-flavored markdown and see the rendered preview live, with tables, code blocks, and inline formatting.",
+        "Free online README and Markdown previewer. Write GitHub-flavored Markdown and see a live rendered preview with headings, tables, code blocks and inline formatting. No sign-up.",
+    path: "/readme-preview",
     keywords: [
         "README preview",
-        "markdown editor",
         "markdown previewer",
-        "GitHub readme",
+        "markdown editor online",
+        "GitHub README editor",
+        "GitHub flavored markdown",
         "markdown to HTML",
-        "online markdown viewer",
+        "live markdown preview",
+        "README.md generator",
     ],
-    openGraph: {
-        title: "README Preview – Online Markdown Editor & Previewer",
-        description:
-            "Write GitHub-flavored markdown and see the rendered preview live.",
-        type: "website",
-    },
-};
+});
 
-export default function ReadmePreviewLayout({
-    children,
-}: {
-    children: React.ReactNode;
-}) {
-    return <>{children}</>;
+export default function ReadmePreviewLayout({ children }: { children: React.ReactNode }) {
+    return children;
 }
