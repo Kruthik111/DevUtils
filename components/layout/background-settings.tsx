@@ -1,5 +1,6 @@
 "use client";
 
+import { toast } from "sonner";
 import { useState, useRef, useEffect } from "react";
 import { Image, X, Upload } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -37,7 +38,7 @@ export function BackgroundSettings() {
     if (file) {
       // Check if it's an image or gif
       if (!file.type.startsWith("image/")) {
-        alert("Please select an image or GIF file");
+        toast.error("Please select an image or GIF file");
         return;
       }
 
@@ -73,10 +74,10 @@ export function BackgroundSettings() {
       <button
         onClick={() => setIsOpen(!isOpen)}
         className={cn(
-          "flex items-center justify-center w-10 h-10 rounded-xl",
+          "flex items-center justify-center w-10 h-10 rounded-lg",
           "bg-background/50 hover:bg-background/80",
           "border border-border/50",
-          "transition-all duration-200 hover:scale-105 active:scale-95"
+          "transition-all duration-200 active:scale-95"
         )}
         title="Background Settings"
       >
@@ -84,7 +85,7 @@ export function BackgroundSettings() {
       </button>
 
       {isOpen && (
-        <div className="absolute top-full right-0 mt-2 w-64 bg-background/95 backdrop-blur-xl border border-border/50 rounded-2xl shadow-xl p-4 z-50">
+        <div className="absolute top-full right-0 mt-2 w-64 bg-background/95 backdrop-blur-sm border border-border/50 rounded-xl shadow-lg p-4 z-50">
           <div className="flex items-center justify-between mb-3">
             <h4 className="text-sm font-semibold">Background</h4>
             <button aria-label="Close"
@@ -107,7 +108,7 @@ export function BackgroundSettings() {
             <label
               htmlFor="background-upload"
               className={cn(
-                "flex items-center justify-center gap-2 w-full px-4 py-2 rounded-xl",
+                "flex items-center justify-center gap-2 w-full px-4 py-2 rounded-lg",
                 "bg-primary/10 hover:bg-primary/20 border border-primary/20",
                 "transition-all cursor-pointer text-sm font-medium"
               )}
@@ -118,7 +119,7 @@ export function BackgroundSettings() {
 
             {backgroundUrl && (
               <>
-                <div className="relative w-full h-32 rounded-xl overflow-hidden border border-border/50">
+                <div className="relative w-full h-32 rounded-lg overflow-hidden border border-border/50">
                   <img
                     src={backgroundUrl}
                     alt="Background preview"
@@ -128,7 +129,7 @@ export function BackgroundSettings() {
                 <button
                   onClick={handleRemove}
                   className={cn(
-                    "w-full px-4 py-2 rounded-xl",
+                    "w-full px-4 py-2 rounded-lg",
                     "bg-destructive/10 hover:bg-destructive/20 border border-destructive/20",
                     "transition-all text-sm font-medium text-destructive"
                   )}

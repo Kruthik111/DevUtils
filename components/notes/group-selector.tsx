@@ -88,7 +88,7 @@ export function GroupSelector({
             </button>
 
             {isOpen && (
-                <div className="absolute top-full left-0 mt-2 w-full bg-background border border-border/50 rounded-lg shadow-xl z-10 py-2 animate-in fade-in zoom-in duration-100">
+                <div className="absolute top-full left-0 mt-2 w-full bg-background border border-border/50 rounded-lg shadow-lg z-10 py-2 animate-in fade-in zoom-in duration-100">
                     {groups.map((group) => (
                         <div
                             key={group.id}
@@ -130,10 +130,10 @@ export function GroupSelector({
                                                 e.stopPropagation();
                                                 onDeleteGroup(group.id);
                                             }}
-                                            className="opacity-0 group-hover:opacity-100 p-1 rounded hover:bg-red-500/20 transition-all"
+                                            className="opacity-0 group-hover:opacity-100 p-1 rounded hover:bg-danger/20 transition-all"
                                             title="Delete group"
                                         >
-                                            <Trash2 className="w-4 h-4 text-red-500" />
+                                            <Trash2 className="w-4 h-4 text-danger" />
                                         </button>
                                     )}
                                 </>

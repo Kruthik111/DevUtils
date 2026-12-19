@@ -1,5 +1,6 @@
 "use client";
 
+import { toast } from "sonner";
 import { useState, useEffect, Suspense } from "react";
 import { useSession } from "next-auth/react";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -161,7 +162,7 @@ function AdminNotificationsContent() {
       }
 
       const result = await response.json();
-      alert(`Successfully sent ${result.count} notification(s)!`);
+      toast.success(`Successfully sent ${result.count} notification(s)!`);
       setShowCreateModal(false);
       setNotificationForm({
         title: "",
@@ -172,7 +173,7 @@ function AdminNotificationsContent() {
         selectedUserIds: [],
       });
     } catch (error: any) {
-      alert(`Error: ${error.message}`);
+      toast.error(`Error: ${error.message}`);
     } finally {
       setSending(false);
     }
@@ -214,8 +215,8 @@ function AdminNotificationsContent() {
         {/* Header */}
         <div className="flex items-center justify-between mb-8">
           <div>
-            <h1 className="text-3xl font-bold text-foreground mb-2 flex items-center gap-3">
-              <Bell className="w-8 h-8 text-purple-600" />
+            <h1 className="text-3xl font-semibold text-foreground mb-2 flex items-center gap-3">
+              <Bell className="w-8 h-8 text-primary" />
               Notification Management
             </h1>
             <p className="text-foreground/60">
@@ -226,11 +227,11 @@ function AdminNotificationsContent() {
             <button
               onClick={() => setShowCreateModal(true)}
               className={cn(
-                "flex items-center gap-2 px-6 py-3 rounded-xl",
-                "bg-gradient-to-r from-purple-600 to-purple-700 text-white font-semibold",
-                "hover:from-purple-700 hover:to-purple-800 transition-all duration-200",
-                "hover:scale-105 active:scale-95",
-                "shadow-lg hover:shadow-xl shadow-purple-500/30"
+                "flex items-center gap-2 px-6 py-3 rounded-lg",
+                "bg-primary text-primary-foreground font-semibold",
+                "hover:bg-primary/90 transition-colors",
+                " active:scale-95",
+                ""
               )}
             >
               <Plus className="w-5 h-5" />
@@ -246,7 +247,7 @@ function AdminNotificationsContent() {
             className={cn(
               "px-6 py-3 font-medium transition-all border-b-2",
               activeTab === "create"
-                ? "border-purple-600 text-purple-600"
+                ? "border-primary text-primary"
                 : "border-transparent text-foreground/60 hover:text-foreground"
             )}
           >
@@ -260,7 +261,7 @@ function AdminNotificationsContent() {
             className={cn(
               "px-6 py-3 font-medium transition-all border-b-2",
               activeTab === "feedbacks"
-                ? "border-purple-600 text-purple-600"
+                ? "border-primary text-primary"
                 : "border-transparent text-foreground/60 hover:text-foreground"
             )}
           >
@@ -268,7 +269,7 @@ function AdminNotificationsContent() {
               <MessageSquare className="w-4 h-4" />
               View Feedbacks
               {feedbacks.length > 0 && (
-                <span className="px-2 py-0.5 text-xs rounded-full bg-purple-100 text-purple-600">
+                <span className="px-2 py-0.5 text-xs rounded-full bg-primary text-primary">
                   {feedbacks.length}
                 </span>
               )}
@@ -278,9 +279,9 @@ function AdminNotificationsContent() {
 
         {/* Create Notification Tab Content */}
         {activeTab === "create" && (
-          <div className="bg-background/80 backdrop-blur-xl border border-border/50 rounded-2xl p-6 mb-8">
+          <div className="bg-background/80 border border-border/50 rounded-xl p-6 mb-8">
             <div className="flex items-start gap-4">
-              <Info className="w-6 h-6 text-purple-600 flex-shrink-0 mt-1" />
+              <Info className="w-6 h-6 text-primary flex-shrink-0 mt-1" />
               <div>
                 <h3 className="font-semibold text-foreground mb-2">
                   How it works
@@ -303,7 +304,7 @@ function AdminNotificationsContent() {
             {loadingFeedbacks ? (
               <Loading fullScreen={false} text="Loading feedbacks..." />
             ) : feedbacks.length === 0 ? (
-              <div className="bg-background/80 backdrop-blur-xl border border-border/50 rounded-2xl p-12 text-center">
+              <div className="bg-background/80 border border-border/50 rounded-xl p-12 text-center">
                 <MessageSquare className="w-12 h-12 text-foreground/55 mx-auto mb-4" />
                 <p className="text-foreground/60">No feedbacks received yet</p>
               </div>
@@ -320,7 +321,7 @@ function AdminNotificationsContent() {
                   return (
                     <div
                       key={feedback._id}
-                      className="bg-background/80 backdrop-blur-xl border border-border/50 rounded-2xl overflow-hidden"
+                      className="bg-background/80 border border-border/50 rounded-xl overflow-hidden"
                     >
                       <button
                         onClick={() =>
@@ -392,11 +393,11 @@ function AdminNotificationsContent() {
             />
             <div className="fixed inset-0 flex items-center justify-center p-4 z-50 pointer-events-none">
               <div
-                className="bg-background/95 backdrop-blur-xl border border-border/50 rounded-3xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-hidden flex flex-col pointer-events-auto"
+                className="bg-background/95 border border-border/50 rounded-xl w-full max-w-2xl max-h-[90vh] overflow-hidden flex flex-col pointer-events-auto"
                 onClick={(e) => e.stopPropagation()}
               >
                 <div className="flex items-center justify-between p-6 border-b border-border/50">
-                  <h2 className="text-2xl font-bold text-foreground">
+                  <h2 className="text-2xl font-semibold text-foreground">
                     Create Notification
                   </h2>
                   <button
@@ -423,7 +424,7 @@ function AdminNotificationsContent() {
                         })
                       }
                       required
-                      className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-purple-500"
+                      className="w-full px-4 py-3 rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
                       placeholder="Enter notification title"
                     />
                   </div>
@@ -443,7 +444,7 @@ function AdminNotificationsContent() {
                       }
                       required
                       rows={4}
-                      className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-purple-500 resize-none"
+                      className="w-full px-4 py-3 rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary resize-none"
                       placeholder="Enter notification message"
                     />
                   </div>
@@ -461,7 +462,7 @@ function AdminNotificationsContent() {
                           type: e.target.value,
                         })
                       }
-                      className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-purple-500"
+                      className="w-full px-4 py-3 rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
                     >
                       <option value="info">Info</option>
                       <option value="success">Success</option>
@@ -484,7 +485,7 @@ function AdminNotificationsContent() {
                           link: e.target.value,
                         })
                       }
-                      className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-purple-500"
+                      className="w-full px-4 py-3 rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
                       placeholder="/notes, /api, etc."
                     />
                   </div>
@@ -506,7 +507,7 @@ function AdminNotificationsContent() {
                               targetType: e.target.value,
                             })
                           }
-                          className="w-4 h-4 text-purple-600"
+                          className="w-4 h-4 text-primary"
                         />
                         <Users className="w-5 h-5 text-foreground/70" />
                         <span className="text-foreground">All Users</span>
@@ -522,7 +523,7 @@ function AdminNotificationsContent() {
                               targetType: e.target.value,
                             })
                           }
-                          className="w-4 h-4 text-purple-600"
+                          className="w-4 h-4 text-primary"
                         />
                         <User className="w-5 h-5 text-foreground/70" />
                         <span className="text-foreground">Specific Users</span>
@@ -536,7 +537,7 @@ function AdminNotificationsContent() {
                       <label className="block text-sm font-medium text-foreground mb-2">
                         Select Users
                       </label>
-                      <div className="max-h-60 overflow-y-auto border border-border rounded-xl p-4 space-y-2">
+                      <div className="max-h-60 overflow-y-auto border border-border rounded-lg p-4 space-y-2">
                         {users
                           .filter((u) => u.email !== session?.user?.email)
                           .map((user) => (
@@ -550,7 +551,7 @@ function AdminNotificationsContent() {
                                   user._id
                                 )}
                                 onChange={() => toggleUserSelection(user._id)}
-                                className="w-4 h-4 text-purple-600 rounded"
+                                className="w-4 h-4 text-primary rounded"
                               />
                               <div className="flex-1">
                                 <div className="text-foreground font-medium">
@@ -576,7 +577,7 @@ function AdminNotificationsContent() {
                     <button
                       type="button"
                       onClick={() => setShowCreateModal(false)}
-                      className="px-6 py-3 rounded-xl border border-border text-foreground hover:bg-foreground/10 transition-colors"
+                      className="px-6 py-3 rounded-lg border border-border text-foreground hover:bg-foreground/10 transition-colors"
                     >
                       Cancel
                     </button>
@@ -588,11 +589,11 @@ function AdminNotificationsContent() {
                           notificationForm.selectedUserIds.length === 0)
                       }
                       className={cn(
-                        "flex items-center gap-2 px-6 py-3 rounded-xl",
-                        "bg-gradient-to-r from-purple-600 to-purple-700 text-white font-semibold",
-                        "hover:from-purple-700 hover:to-purple-800 transition-all duration-200",
+                        "flex items-center gap-2 px-6 py-3 rounded-lg",
+                        "bg-primary text-primary-foreground font-semibold",
+                        "hover:bg-primary/90 transition-colors",
                         "disabled:opacity-50 disabled:cursor-not-allowed",
-                        "shadow-lg hover:shadow-xl shadow-purple-500/30"
+                        ""
                       )}
                     >
                       {sending ? (

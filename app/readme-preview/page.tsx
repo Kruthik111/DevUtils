@@ -462,7 +462,7 @@ export default function ReadmePreviewPage() {
             <FileText className="w-5 h-5 text-primary" />
           </div>
           <div>
-            <h1 className="text-2xl md:text-3xl font-bold">README Preview</h1>
+            <h1 className="text-2xl md:text-3xl font-semibold">README Preview</h1>
             <p className="text-foreground/60 text-xs md:text-sm">Paste your markdown content and see it rendered in real-time</p>
           </div>
         </div>
@@ -505,7 +505,7 @@ export default function ReadmePreviewPage() {
             {activeTab === "markdown" && (
               <div className="flex flex-col min-h-0 gap-3 flex-1">
                 <div className="flex items-center justify-between">
-                  <h2 className="text-sm font-bold">Markdown Input</h2>
+                  <h2 className="text-sm font-semibold">Markdown Input</h2>
                   <button
                     onClick={handleClear}
                     className="flex items-center gap-2 text-xs text-foreground/60 hover:text-foreground transition-colors bg-secondary/50 hover:bg-secondary px-2 py-1 rounded"
@@ -539,7 +539,7 @@ export default function ReadmePreviewPage() {
             {activeTab === "rich" && (
               <div className="flex flex-col min-h-0 gap-3">
                 <div className="flex items-center justify-between">
-                  <h2 className="text-sm font-bold">Rich Text Editor</h2>
+                  <h2 className="text-sm font-semibold">Rich Text Editor</h2>
                   <button
                     onClick={syncRichEditorToMarkdown}
                     className="flex items-center gap-2 text-xs transition-colors bg-primary/20 hover:bg-primary/30 px-2 py-1 rounded text-primary hover:text-primary"
@@ -642,7 +642,7 @@ export default function ReadmePreviewPage() {
           {/* Right Panel - Preview */}
           <div className="flex flex-col min-h-0">
             <div className="sticky top-0 bg-background/95 backdrop-blur-sm z-10 flex items-center justify-between mb-4 pb-4 -mx-4 px-4 border-b border-border/50">
-              <h2 className="text-lg font-bold">Live Preview</h2>
+              <h2 className="text-lg font-semibold">Live Preview</h2>
               <div className="flex items-center gap-2">
                 <select
                   value={previewTheme}
@@ -663,7 +663,7 @@ export default function ReadmePreviewPage() {
                 >
                   {copiedSection === "content" ? (
                     <>
-                      <Check className="w-4 h-4 text-green-500" />
+                      <Check className="w-4 h-4 text-success" />
                       Copied!
                     </>
                   ) : (
@@ -872,7 +872,7 @@ export default function ReadmePreviewPage() {
             <div
               ref={previewRef}
               className={cn(
-                "flex-1 w-full p-6 rounded-xl border border-border overflow-y-auto min-h-0",
+                "flex-1 w-full p-6 rounded-lg border border-border overflow-y-auto min-h-0",
                 previewTheme === "dark"
                   ? "bg-[#1a1a1a] text-[#e4e4e7] readme-preview dark"
                   : "bg-white text-[#1f2937] readme-preview light"

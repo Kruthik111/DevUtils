@@ -174,7 +174,7 @@ export function EnvironmentBar({ onEnvironmentChange, onCopyHotkey }: {
                                 {selectedEnvironment?.name || 'No Environment'}
                             </span>
                             {selectedEnvironment && (
-                                <span className="text-[10px] font-medium px-1.5 py-0.5 rounded-md bg-primary/10 text-primary shrink-0">
+                                <span className="text-xs font-medium px-1.5 py-0.5 rounded-md bg-primary/10 text-primary shrink-0">
                                     {Object.keys(selectedEnvironment.variables || {}).length}
                                 </span>
                             )}
@@ -184,9 +184,9 @@ export function EnvironmentBar({ onEnvironmentChange, onCopyHotkey }: {
 
                     <DropdownMenuContent
                         align="start"
-                        className="w-64 rounded-2xl p-2 bg-background border-border shadow-2xl"
+                        className="w-64 rounded-xl p-2 bg-background border-border"
                     >
-                        <div className="px-2 py-1.5 text-[11px] font-semibold uppercase tracking-wide text-foreground/50">
+                        <div className="px-2 py-1.5 text-xs font-semibold text-foreground/50">
                             Notes Environment
                         </div>
 
@@ -195,7 +195,7 @@ export function EnvironmentBar({ onEnvironmentChange, onCopyHotkey }: {
                                 setSelectedEnvironment(null);
                                 onEnvironmentChange?.(null);
                             }}
-                            className="rounded-xl px-2.5 py-2 cursor-pointer focus:bg-foreground/10 hover:bg-foreground/10"
+                            className="rounded-lg px-2.5 py-2 cursor-pointer focus:bg-foreground/10 hover:bg-foreground/10"
                         >
                             <span className="flex-1 text-sm text-foreground/70">No Environment</span>
                             {!selectedEnvironment && <Check className="w-4 h-4 text-primary" />}
@@ -208,18 +208,18 @@ export function EnvironmentBar({ onEnvironmentChange, onCopyHotkey }: {
                                     setSelectedEnvironment(e);
                                     onEnvironmentChange?.(e);
                                 }}
-                                className="rounded-xl px-2.5 py-2 cursor-pointer gap-2 focus:bg-foreground/10 hover:bg-foreground/10"
+                                className="rounded-lg px-2.5 py-2 cursor-pointer gap-2 focus:bg-foreground/10 hover:bg-foreground/10"
                             >
                                 <div className="flex-1 min-w-0">
                                     <div className="flex items-center gap-1.5">
                                         <span className="text-sm font-medium truncate">{e.name}</span>
                                         {e.isDefault && (
-                                            <span className="text-[10px] px-1.5 py-0.5 rounded-md bg-foreground/10 text-foreground/60 shrink-0">
+                                            <span className="text-xs px-1.5 py-0.5 rounded-md bg-foreground/10 text-foreground/60 shrink-0">
                                                 Default
                                             </span>
                                         )}
                                     </div>
-                                    <div className="text-[11px] text-foreground/50">
+                                    <div className="text-xs text-foreground/50">
                                         {Object.keys(e.variables || {}).length} variables
                                     </div>
                                 </div>
@@ -239,7 +239,7 @@ export function EnvironmentBar({ onEnvironmentChange, onCopyHotkey }: {
 
                         <DropdownMenuItem
                             onSelect={openCreate}
-                            className="rounded-xl px-2.5 py-2 cursor-pointer text-primary gap-2 focus:bg-primary/10 hover:bg-primary/10"
+                            className="rounded-lg px-2.5 py-2 cursor-pointer text-primary gap-2 focus:bg-primary/10 hover:bg-primary/10"
                         >
                             <Plus className="w-4 h-4" />
                             <span className="text-sm font-medium">New Environment</span>
@@ -259,7 +259,7 @@ export function EnvironmentBar({ onEnvironmentChange, onCopyHotkey }: {
             {/* Environment Management Modal */}
             {showModal && (
                 <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-                    <div className="bg-background rounded-3xl p-6 max-w-2xl w-full max-h-[80vh] overflow-y-auto border border-border">
+                    <div className="bg-background rounded-xl p-6 max-w-2xl w-full max-h-[80vh] overflow-y-auto border border-border">
                         <div className="flex items-center justify-between mb-4">
                             <div>
                                 <h2 className="text-xl font-semibold">Manage Note Environments</h2>
@@ -287,7 +287,7 @@ export function EnvironmentBar({ onEnvironmentChange, onCopyHotkey }: {
                                     onChange={(e) => setEnvName(e.target.value)}
                                     placeholder="e.g., Development, Production"
                                     className={cn(
-                                        'w-full px-4 py-2 rounded-xl border border-border',
+                                        'w-full px-4 py-2 rounded-lg border border-border',
                                         'bg-background/50 focus:outline-none focus:border-primary'
                                     )}
                                 />
@@ -334,7 +334,7 @@ export function EnvironmentBar({ onEnvironmentChange, onCopyHotkey }: {
                                             />
                                             <button
                                                 onClick={() => setEnvVars(envVars.filter((v2) => v2.id !== v.id))}
-                                                className="px-2 text-red-500 hover:bg-red-500/20 rounded-lg"
+                                                className="px-2 text-danger hover:bg-danger/20 rounded-lg"
                                             >
                                                 ×
                                             </button>
@@ -350,7 +350,7 @@ export function EnvironmentBar({ onEnvironmentChange, onCopyHotkey }: {
                                 <button
                                     onClick={saveEnvironment}
                                     className={cn(
-                                        'flex-1 px-4 py-2 rounded-xl',
+                                        'flex-1 px-4 py-2 rounded-lg',
                                         'bg-primary text-primary-foreground hover:bg-primary/90 transition-all font-medium'
                                     )}
                                 >
@@ -359,7 +359,7 @@ export function EnvironmentBar({ onEnvironmentChange, onCopyHotkey }: {
                                 {editingEnv && (
                                     <button
                                         onClick={() => setDeleteConfirmId(editingEnv._id)}
-                                        className="px-4 py-2 rounded-xl bg-red-500 text-white hover:bg-red-600 transition-all font-medium"
+                                        className="px-4 py-2 rounded-lg bg-danger text-background hover:bg-danger/90 transition-all font-medium"
                                     >
                                         Delete
                                     </button>
@@ -373,7 +373,7 @@ export function EnvironmentBar({ onEnvironmentChange, onCopyHotkey }: {
                                         {environments.map((e) => (
                                             <div
                                                 key={e._id}
-                                                className="p-3 rounded-xl bg-background/50 border border-border/30 flex items-center justify-between"
+                                                className="p-3 rounded-lg bg-background/50 border border-border/30 flex items-center justify-between"
                                             >
                                                 <div>
                                                     <div className="font-medium">

@@ -1,5 +1,6 @@
 "use client";
 
+import { toast } from "sonner";
 import { useState, useEffect } from 'react';
 import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
@@ -175,10 +176,10 @@ export default function AdminUsersPage() {
                 setDeleteConfirm(null);
             } else {
                 const data = await res.json();
-                alert(data.message || 'Failed to delete user');
+                toast.error(data.message || 'Failed to delete user');
             }
         } catch (error: any) {
-            alert(error.message || 'Failed to delete user');
+            toast.error(error.message || 'Failed to delete user');
         } finally {
             setDeleting(false);
         }
@@ -223,7 +224,7 @@ export default function AdminUsersPage() {
         <div className="p-2 md:p-4 min-h-screen">
             <div className="w-full mx-auto">
                 <div className="flex items-center justify-between mb-4">
-                    <h1 className="text-2xl md:text-3xl font-bold">User Access Management</h1>
+                    <h1 className="text-2xl md:text-3xl font-semibold">User Access Management</h1>
                 </div>
 
                 {/* Search and Filter Bar */}
@@ -311,7 +312,7 @@ export default function AdminUsersPage() {
                 ) : (
                     <>
                         {viewMode === 'list' ? (
-                            <div className="bg-background/80 backdrop-blur-xl border border-border/50 rounded-3xl p-6 shadow-xl">
+                            <div className="bg-background/80 border border-border/50 rounded-xl p-6">
                                 <div className="overflow-x-auto">
                                     <table className="w-full text-sm">
                                         <thead>
@@ -345,8 +346,8 @@ export default function AdminUsersPage() {
                                                             className={cn(
                                                                 "flex items-center gap-1 px-3 py-1 rounded-lg text-xs font-medium transition-all",
                                                                 user.suspended
-                                                                    ? "bg-red-500/20 text-red-500 hover:bg-red-500/30"
-                                                                    : "bg-green-500/20 text-green-500 hover:bg-green-500/30"
+                                                                    ? "bg-danger/20 text-danger hover:bg-danger/30"
+                                                                    : "bg-success/20 text-success hover:bg-success/30"
                                                             )}
                                                         >
                                                             {user.suspended ? (
@@ -368,7 +369,7 @@ export default function AdminUsersPage() {
                                                             disabled={user.role === 'admin' || deleting}
                                                             className={cn(
                                                                 "flex items-center gap-1 px-3 py-1 rounded-lg text-xs font-medium transition-all",
-                                                                "bg-red-500/20 text-red-500 hover:bg-red-500/30",
+                                                                "bg-danger/20 text-danger hover:bg-danger/30",
                                                                 (user.role === 'admin' || deleting) && "opacity-50 cursor-not-allowed"
                                                             )}
                                                             title={user.role === 'admin' ? "Cannot delete admin users" : "Delete user and all their data"}
@@ -386,7 +387,7 @@ export default function AdminUsersPage() {
                         ) : (
                             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                                 {filteredUsers.map((user) => (
-                                    <div key={user._id} className="bg-background/80 backdrop-blur-xl border border-border/50 rounded-xl p-4 shadow-lg">
+                                    <div key={user._id} className="bg-background/80 border border-border/50 rounded-lg p-4">
                                         <div className="flex items-start justify-between mb-3">
                                             <div className="flex-1">
                                                 <div className="font-medium text-lg mb-1">{user.name || user.email}</div>
@@ -410,8 +411,8 @@ export default function AdminUsersPage() {
                                                     className={cn(
                                                         "flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-medium transition-all",
                                                         user.suspended
-                                                            ? "bg-red-500/20 text-red-500 hover:bg-red-500/30"
-                                                            : "bg-green-500/20 text-green-500 hover:bg-green-500/30"
+                                                            ? "bg-danger/20 text-danger hover:bg-danger/30"
+                                                            : "bg-success/20 text-success hover:bg-success/30"
                                                     )}
                                                 >
                                                     {user.suspended ? (
@@ -434,7 +435,7 @@ export default function AdminUsersPage() {
                                                 disabled={user.role === 'admin' || deleting}
                                                 className={cn(
                                                     "flex-1 flex items-center justify-center gap-1 px-3 py-2 rounded-lg text-xs font-medium transition-all",
-                                                    "bg-red-500/20 text-red-500 hover:bg-red-500/30",
+                                                    "bg-danger/20 text-danger hover:bg-danger/30",
                                                     (user.role === 'admin' || deleting) && "opacity-50 cursor-not-allowed"
                                                 )}
                                                 title={user.role === 'admin' ? "Cannot delete admin users" : "Delete user and all their data"}
@@ -454,7 +455,7 @@ export default function AdminUsersPage() {
             {/* Create User Modal */}
             {showCreateUser && (
                 <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-                    <div className="bg-background rounded-3xl p-6 max-w-md w-full">
+                    <div className="bg-background rounded-xl p-6 max-w-md w-full">
                         <div className="flex items-center justify-between mb-4">
                             <h2 className="text-xl font-semibold">Create New User</h2>
                             <button
@@ -477,7 +478,7 @@ export default function AdminUsersPage() {
                                     onChange={(e) => setNewUser({ ...newUser, name: e.target.value })}
                                     placeholder="John Doe"
                                     className={cn(
-                                        "w-full px-4 py-2 rounded-xl border border-border/50",
+                                        "w-full px-4 py-2 rounded-lg border border-border/50",
                                         "bg-background/50 focus:outline-none focus:border-primary"
                                     )}
                                 />
@@ -490,7 +491,7 @@ export default function AdminUsersPage() {
                                     onChange={(e) => setNewUser({ ...newUser, email: e.target.value })}
                                     placeholder="user@example.com"
                                     className={cn(
-                                        "w-full px-4 py-2 rounded-xl border border-border/50",
+                                        "w-full px-4 py-2 rounded-lg border border-border/50",
                                         "bg-background/50 focus:outline-none focus:border-primary"
                                     )}
                                 />
@@ -504,7 +505,7 @@ export default function AdminUsersPage() {
                                         onChange={(e) => setNewUser({ ...newUser, password: e.target.value })}
                                         placeholder="Minimum 6 characters"
                                         className={cn(
-                                            "w-full px-4 py-2 rounded-xl border border-border/50",
+                                            "w-full px-4 py-2 rounded-lg border border-border/50",
                                             "bg-background/50 focus:outline-none focus:border-primary",
                                             "pr-10"
                                         )}
@@ -523,7 +524,7 @@ export default function AdminUsersPage() {
                                 </div>
                             </div>
                             {createError && (
-                                <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-500 text-sm">
+                                <div className="p-3 rounded-lg bg-danger/10 border border-danger/20 text-danger text-sm">
                                     {createError}
                                 </div>
                             )}
@@ -531,7 +532,7 @@ export default function AdminUsersPage() {
                                 onClick={handleCreateUser}
                                 disabled={creating}
                                 className={cn(
-                                    "w-full px-4 py-2 rounded-xl",
+                                    "w-full px-4 py-2 rounded-lg",
                                     "bg-primary text-background",
                                     "hover:bg-primary/90 transition-all",
                                     "font-medium disabled:opacity-50"
@@ -549,9 +550,9 @@ export default function AdminUsersPage() {
             {showFilterModal && (
                 <div className="fixed inset-0 z-50 flex items-end md:items-center justify-center p-4 md:p-6">
                     <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={() => setShowFilterModal(false)} />
-                    <div className="relative bg-background border border-border/50 rounded-t-2xl md:rounded-2xl shadow-2xl w-full max-w-2xl max-h-[80vh] overflow-hidden animate-in fade-in slide-in-from-bottom-5 md:zoom-in duration-200 flex flex-col">
+                    <div className="relative bg-background border border-border/50 rounded-t-xl md:rounded-xl w-full max-w-2xl max-h-[80vh] overflow-hidden animate-in fade-in slide-in-from-bottom-5 md:zoom-in duration-200 flex flex-col">
                         <div className="flex items-center justify-between px-6 py-4 border-b border-border/30">
-                            <h2 className="text-xl font-bold">Filters</h2>
+                            <h2 className="text-xl font-semibold">Filters</h2>
                             <button
                                 onClick={() => setShowFilterModal(false)}
                                 className="p-2 rounded-lg hover:bg-foreground/5 transition-colors"
@@ -593,9 +594,9 @@ export default function AdminUsersPage() {
                                                 "px-4 py-2 rounded-lg border transition-all font-medium text-sm capitalize",
                                                 filters.status === status
                                                     ? status === 'active'
-                                                        ? "bg-green-500/20 text-green-500 border-green-500"
+                                                        ? "bg-success/20 text-success border-success"
                                                         : status === 'suspended'
-                                                            ? "bg-red-500/20 text-red-500 border-red-500"
+                                                            ? "bg-danger/20 text-danger border-danger"
                                                             : "bg-primary/20 text-primary border-primary"
                                                     : "bg-background/50 border-border hover:bg-foreground/5"
                                             )}

@@ -12,8 +12,8 @@ export function PulseDot({ isOnline, className }: PulseDotProps) {
     <div className={cn("relative flex items-center justify-center", className)}>
       <div
         className={cn(
-          "w-3 h-3 rounded-full transition-all duration-300",
-          isOnline ? "bg-green-500" : "bg-gray-400"
+          "w-3 h-3 rounded-full transition-all duration-200",
+          isOnline ? "bg-success" : "bg-gray-400"
         )}
       >
         {isOnline && (
@@ -22,14 +22,14 @@ export function PulseDot({ isOnline, className }: PulseDotProps) {
             <div
               className={cn(
                 "absolute inset-0 rounded-full animate-ping",
-                isOnline ? "bg-green-500" : ""
+                isOnline ? "bg-success" : ""
               )}
               style={{ animation: isOnline ? "ping 2s cubic-bezier(0, 0, 0.2, 1) infinite" : "none" }}
             />
             <div
               className={cn(
                 "absolute inset-0 rounded-full animate-pulse",
-                isOnline ? "bg-green-500 opacity-75" : ""
+                isOnline ? "bg-success opacity-75" : ""
               )}
             />
           </>

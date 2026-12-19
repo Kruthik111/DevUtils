@@ -53,7 +53,7 @@ export function AddNoteForm({ onAdd, onQuickAdd }: AddNoteFormProps) {
                         <TooltipTrigger asChild>
                             <button aria-label="Add note"
                                 onClick={() => setIsFormVisible(true)}
-                                className="flex items-center justify-center w-12 h-12 rounded-xl bg-blue-600 text-white hover:bg-blue-700 transition-all shadow-lg"
+                                className="flex items-center justify-center w-12 h-12 rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 transition-all"
                             >
                                 <Plus className="w-6 h-6" />
                             </button>
@@ -66,7 +66,7 @@ export function AddNoteForm({ onAdd, onQuickAdd }: AddNoteFormProps) {
                         <TooltipTrigger asChild>
                             <button aria-label="Quick add from clipboard"
                                 onClick={handleQuickAdd}
-                                className="flex items-center justify-center w-12 h-12 rounded-xl bg-green-600 text-white hover:bg-green-700 transition-all shadow-lg"
+                                className="flex items-center justify-center w-12 h-12 rounded-lg bg-success text-background hover:bg-success/90 transition-all"
                             >
                                 <Clipboard className="w-5 h-5" />
                             </button>
@@ -80,7 +80,7 @@ export function AddNoteForm({ onAdd, onQuickAdd }: AddNoteFormProps) {
         );
     }
     return (
-        <div className="bg-background/80 backdrop-blur-xl border border-border rounded-2xl p-4 shadow-xl mb-6 animate-in fade-in slide-in-from-top-2 duration-200">
+        <div className="bg-background/80 border border-border rounded-xl p-4 mb-6 animate-in fade-in slide-in-from-top-2 duration-200">
             <div className="space-y-4">
                 {/* Note Title */}
                 <div>
@@ -89,7 +89,7 @@ export function AddNoteForm({ onAdd, onQuickAdd }: AddNoteFormProps) {
                         type="text"
                         value={title}
                         onChange={(e) => setTitle(e.target.value)}
-                        className="w-full px-4 py-2 rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-blue-500/50 text-sm font-medium"
+                        className="w-full px-4 py-2 rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-info/50 text-sm font-medium"
                         placeholder="Enter note title..."
                         autoFocus
                     />
@@ -104,7 +104,7 @@ export function AddNoteForm({ onAdd, onQuickAdd }: AddNoteFormProps) {
                                 key={type}
                                 onClick={() => setNoteType(type)}
                                 className={`px-4 py-2 rounded-lg border transition-colors capitalize font-medium ${noteType === type
-                                    ? 'bg-blue-600 text-white border-blue-600'
+                                    ? 'bg-primary text-primary-foreground border-primary'
                                     : 'border-border hover:bg-foreground/5 text-foreground'
                                     }`}
                             >
@@ -121,7 +121,7 @@ export function AddNoteForm({ onAdd, onQuickAdd }: AddNoteFormProps) {
                         value={content}
                         onChange={(e) => setContent(e.target.value)}
                         onFocus={() => setIsExpanded(true)}
-                        className="w-full px-4 py-3 rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-blue-500/50 resize-y font-mono text-sm transition-all"
+                        className="w-full px-4 py-3 rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-info/50 resize-y font-mono text-sm transition-all"
                         placeholder={
                             noteType === 'link'
                                 ? 'Enter URL...'
@@ -143,7 +143,7 @@ export function AddNoteForm({ onAdd, onQuickAdd }: AddNoteFormProps) {
                                     key={mode}
                                     onClick={() => setCopyMode(mode)}
                                     className={`px-4 py-2 rounded-lg border transition-colors capitalize font-medium ${copyMode === mode
-                                        ? 'bg-blue-600 text-white border-blue-600'
+                                        ? 'bg-primary text-primary-foreground border-primary'
                                         : 'border-border hover:bg-foreground/5 text-foreground'
                                         }`}
                                 >
@@ -164,7 +164,7 @@ export function AddNoteForm({ onAdd, onQuickAdd }: AddNoteFormProps) {
                     <button
                         onClick={handleAdd}
                         disabled={!title.trim() || !content.trim()}
-                        className="flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all font-medium"
+                        className="flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed transition-all font-medium"
                     >
                         <Plus className="w-5 h-5" />
                         Create Note

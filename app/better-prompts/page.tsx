@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import {
     Sparkles,
     Copy,
@@ -237,28 +236,24 @@ export default function BetterPromptsPage() {
         <div className="min-h-screen bg-background p-4 md:p-8 pb-32">
             <div className="max-w-6xl mx-auto mb-24">
                 {/* Header */}
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
+                <div
                     className="text-center mb-8"
                 >
-                    <h1 className="text-3xl font-bold mb-2 text-foreground">
+                    <h1 className="text-3xl font-semibold mb-2 text-foreground">
                         Better <span className="text-primary">Prompts</span>
                     </h1>
                     <p className="text-foreground/60 max-w-2xl mx-auto text-sm md:text-base">
                         A curated library of high-quality AI prompts. Simply copy, customize, and unlock optimal AI responses.
                     </p>
-                </motion.div>
+                </div>
 
                 {/* Tab System */}
                 <div className="flex flex-col gap-6">
                     {/* Categories Horizontal Tabs */}
-                    <motion.div
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
+                    <div
                         className="w-full"
                     >
-                        <div className="bg-background/80 backdrop-blur-xl border border-border/50 rounded-2xl p-2 shadow-sm overflow-x-auto scrollbar-hide">
+                        <div className="bg-background/80 border border-border/50 rounded-xl p-2 shadow-sm overflow-x-auto scrollbar-hide">
                             <nav className="flex flex-row gap-2 min-w-max">
                                 {categories.map((category) => {
                                     const Icon = category.icon;
@@ -268,7 +263,7 @@ export default function BetterPromptsPage() {
                                             key={category.id}
                                             onClick={() => setActiveCategory(category.id)}
                                             className={cn(
-                                                "flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200 whitespace-nowrap",
+                                                "flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-all duration-200 whitespace-nowrap",
                                                 isActive
                                                     ? "bg-primary/10 text-primary border border-primary/20 shadow-sm"
                                                     : "text-foreground/70 hover:bg-secondary hover:text-foreground border border-transparent"
@@ -281,17 +276,13 @@ export default function BetterPromptsPage() {
                                 })}
                             </nav>
                         </div>
-                    </motion.div>
+                    </div>
 
                     {/* Prompts Grid */}
                     <div className="w-full">
-                        <AnimatePresence mode="wait">
-                            <motion.div
+                        <>
+                            <div
                                 key={activeCategory}
-                                initial={{ opacity: 0, y: 10 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                exit={{ opacity: 0, y: -10 }}
-                                transition={{ duration: 0.2 }}
                                 className="grid gap-4 md:grid-cols-1 lg:grid-cols-2"
                             >
                                 {activeData?.prompts.map((prompt) => {
@@ -300,7 +291,7 @@ export default function BetterPromptsPage() {
                                     return (
                                         <div
                                             key={prompt.id}
-                                            className="group bg-secondary/30 backdrop-blur-xl border border-border rounded-2xl overflow-hidden hover:border-primary/30 transition-all duration-300 shadow-lg hover:shadow-xl hover:shadow-primary/5 flex flex-col h-full"
+                                            className="group bg-secondary/30 border border-border rounded-xl overflow-hidden hover:border-primary/30 transition-all duration-200 flex flex-col h-full"
                                         >
                                             <div className="p-5 flex flex-col flex-1">
                                                 <div className="flex justify-between items-start gap-4 mb-3">
@@ -312,7 +303,7 @@ export default function BetterPromptsPage() {
                                                         className={cn(
                                                             "flex items-center justify-center w-8 h-8 rounded-lg shrink-0 transition-all",
                                                             copiedId === prompt.id
-                                                                ? "bg-green-500/10 text-green-600 dark:text-green-600"
+                                                                ? "bg-success/10 text-success"
                                                                 : "bg-secondary text-foreground/50 hover:bg-primary/10 hover:text-primary"
                                                         )}
                                                         title="Copy prompt"
@@ -333,7 +324,7 @@ export default function BetterPromptsPage() {
                                                     <div className="flex flex-col gap-2 border-t border-border/30 pt-4 mb-4">
                                                         {variables.map((variable) => (
                                                             <div key={variable} className="flex flex-col gap-1">
-                                                                <label className="text-xs font-semibold text-foreground/60 uppercase tracking-wider">{variable}</label>
+                                                                <label className="text-xs font-semibold text-foreground/60 ">{variable}</label>
                                                                 <input
                                                                     type="text"
                                                                     placeholder={`Enter ${variable.toLowerCase()}...`}
@@ -347,7 +338,7 @@ export default function BetterPromptsPage() {
                                                 )}
 
                                                 {/* Code Block Container */}
-                                                <div className="mt-auto relative rounded-xl bg-secondary p-4 border border-border group-hover:bg-primary/5 transition-colors overflow-y-auto max-h-[160px] scrollbar-hide">
+                                                <div className="mt-auto relative rounded-lg bg-secondary p-4 border border-border group-hover:bg-primary/5 transition-colors overflow-y-auto max-h-[160px] scrollbar-hide">
                                                     <p className="text-sm text-foreground/80 font-mono whitespace-pre-wrap leading-relaxed inline-block">
                                                         {getRenderedContent(prompt.id, prompt.content)}
                                                     </p>
@@ -356,8 +347,8 @@ export default function BetterPromptsPage() {
                                         </div>
                                     );
                                 })}
-                            </motion.div>
-                        </AnimatePresence>
+                            </div>
+                        </>
                     </div>
                 </div>
             </div>

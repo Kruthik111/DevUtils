@@ -40,18 +40,18 @@ export function LinkNote({ content, copyMode }: LinkNoteProps) {
 
     return (
         <div
-            className={`group relative flex items-center gap-3 p-3 rounded-lg bg-blue-500/10 border transition-all ${isGlowing
-                    ? 'border-blue-500 shadow-lg shadow-blue-500/20'
-                    : 'border-blue-500/20 hover:border-blue-500/40'
+            className={`group relative flex items-center gap-3 p-3 rounded-lg bg-info/10 border transition-all ${isGlowing
+                    ? 'border-info'
+                    : 'border-info/20 hover:border-info/40'
                 } ${copyMode === 'active' ? 'cursor-pointer' : ''}`}
             onClick={handleClick}
         >
-            <ExternalLink className="w-4 h-4 text-blue-500 shrink-0" />
+            <ExternalLink className="w-4 h-4 text-info shrink-0" />
             <a
                 href={resolvedContent}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 text-sm text-blue-500 break-all min-w-0"
+                className="flex-1 text-sm text-info break-all min-w-0"
                 onClick={(e) => e.preventDefault()}
             >
                 <HighlightedContent text={content} environment={env?.selectedEnvironment ?? null} />
@@ -60,11 +60,11 @@ export function LinkNote({ content, copyMode }: LinkNoteProps) {
                     variant="ghost"
                     size="icon"
                     onClick={handleCopy}
-                    className="h-8 w-8 text-blue-500 hover:bg-blue-500/20"
+                    className="h-8 w-8 text-info hover:bg-info/20"
                     title="Copy link"
                 >
                     {copied ? (
-                        <Check className="w-4 h-4 text-green-500" />
+                        <Check className="w-4 h-4 text-success" />
                     ) : (
                         <Copy className="w-4 h-4" />
                     )}

@@ -1,5 +1,6 @@
 "use client";
 
+import { toast } from "sonner";
 import { useState, useEffect } from 'react';
 import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
@@ -582,7 +583,7 @@ export default function ApiPage() {
 
     const saveEnvironment = async () => {
         if (!envName.trim()) {
-            alert('Environment name is required');
+            toast.error('Environment name is required');
             return;
         }
 
@@ -629,7 +630,7 @@ export default function ApiPage() {
             <div className="lg:hidden border-b border-border/50 bg-background/80 p-4 flex items-center justify-between">
                 <button
                     onClick={() => setShowApiListModal(true)}
-                    className="flex items-center gap-2 px-4 py-2 rounded-xl bg-primary/10 text-primary"
+                    className="flex items-center gap-2 px-4 py-2 rounded-lg bg-primary/10 text-primary"
                 >
                     {selectedConfig ? (
                         <>
@@ -649,14 +650,14 @@ export default function ApiPage() {
                             setCurlError(null);
                             setShowCurlModal(true);
                         }}
-                        className="px-4 py-2 rounded-xl bg-background/50 border border-border/50"
+                        className="px-4 py-2 rounded-lg bg-background/50 border border-border/50"
                         title="Import from cURL"
                     >
                         <Terminal className="w-4 h-4" />
                     </button>
                     <button
                         onClick={createNew}
-                        className="px-4 py-2 rounded-xl bg-primary text-primary-foreground"
+                        className="px-4 py-2 rounded-lg bg-primary text-primary-foreground"
                     >
                         <Plus className="w-4 h-4" />
                     </button>
@@ -666,14 +667,14 @@ export default function ApiPage() {
             <div className="flex-1 flex overflow-hidden">
                 {/* Left Sidebar - API List (Desktop Only) */}
                 <div className={cn(
-                    "w-64 bg-background/80 backdrop-blur-xl border-r border-border/50 flex flex-col",
+                    "w-64 bg-background/80 border-r border-border/50 flex flex-col",
                     "hidden lg:flex"
                 )}>
                     <div className="p-4 border-b border-border/50 space-y-2">
                         <button
                             onClick={createNew}
                             className={cn(
-                                "w-full flex items-center gap-2 px-4 py-2 rounded-xl",
+                                "w-full flex items-center gap-2 px-4 py-2 rounded-lg",
                                 "bg-primary text-primary-foreground",
                                 "hover:bg-primary/90 transition-all",
                                 "font-medium"
@@ -689,7 +690,7 @@ export default function ApiPage() {
                                 setShowCurlModal(true);
                             }}
                             className={cn(
-                                "w-full flex items-center gap-2 px-4 py-2 rounded-xl",
+                                "w-full flex items-center gap-2 px-4 py-2 rounded-lg",
                                 "bg-background/50 border border-border/50 hover:bg-background/80",
                                 "transition-all text-sm font-medium"
                             )}
@@ -703,7 +704,7 @@ export default function ApiPage() {
                             <div
                                 key={config._id}
                                 className={cn(
-                                    "p-3 rounded-xl mb-2 cursor-pointer transition-all",
+                                    "p-3 rounded-lg mb-2 cursor-pointer transition-all",
                                     selectedConfig?._id === config._id
                                         ? "bg-primary/20 border border-primary/50"
                                         : "bg-background/50 border border-border/30 hover:bg-background/80"
@@ -727,7 +728,7 @@ export default function ApiPage() {
                                             e.stopPropagation();
                                             handleDelete(config._id);
                                         }}
-                                        className="ml-2 p-1 rounded hover:bg-red-500/20 text-red-500"
+                                        className="ml-2 p-1 rounded hover:bg-danger/20 text-danger"
                                     >
                                         <Trash2 className="w-3 h-3" />
                                     </button>
@@ -754,7 +755,7 @@ export default function ApiPage() {
                                     onChange={(e) => setName(e.target.value)}
                                     placeholder="API Name"
                                     className={cn(
-                                        "w-full px-4 py-2 rounded-xl border border-border/50",
+                                        "w-full px-4 py-2 rounded-lg border border-border/50",
                                         "bg-background/50 focus:outline-none focus:border-primary"
                                     )}
                                 />
@@ -771,7 +772,7 @@ export default function ApiPage() {
                                         }
                                     }}
                                     className={cn(
-                                        "px-4 py-2 rounded-xl border border-border/50 text-sm",
+                                        "px-4 py-2 rounded-lg border border-border/50 text-sm",
                                         "bg-background/50 focus:outline-none focus:border-primary"
                                     )}
                                 >
@@ -789,7 +790,7 @@ export default function ApiPage() {
                                         setEnvName('');
                                         setEnvVars([]);
                                     }}
-                                    className="p-2 rounded-xl bg-background/50 border border-border/50 hover:bg-background/80"
+                                    className="p-2 rounded-lg bg-background/50 border border-border/50 hover:bg-background/80"
                                     title="Manage Environments"
                                 >
                                     <Settings className="w-4 h-4" />
@@ -799,7 +800,7 @@ export default function ApiPage() {
                                 onClick={handleSave}
                                 disabled={saving}
                                 className={cn(
-                                    "flex items-center gap-2 px-4 py-2 rounded-xl",
+                                    "flex items-center gap-2 px-4 py-2 rounded-lg",
                                     "bg-primary text-primary-foreground",
                                     "hover:bg-primary/90 transition-all",
                                     "font-medium disabled:opacity-50"
@@ -812,9 +813,9 @@ export default function ApiPage() {
                                 onClick={handleSend}
                                 disabled={loading}
                                 className={cn(
-                                    "flex items-center gap-2 px-4 py-2 rounded-xl",
-                                    "bg-green-600 text-white shadow-lg shadow-green-600/20",
-                                    "hover:bg-green-700 transition-all",
+                                    "flex items-center gap-2 px-4 py-2 rounded-lg",
+                                    "bg-success text-background",
+                                    "hover:bg-success/90 transition-all",
                                     "font-medium disabled:opacity-50"
                                 )}
                             >
@@ -832,7 +833,7 @@ export default function ApiPage() {
                                             value={method}
                                             onChange={(e) => setMethod(e.target.value)}
                                             className={cn(
-                                                "w-full px-4 py-2 rounded-xl border border-border/50",
+                                                "w-full px-4 py-2 rounded-lg border border-border/50",
                                                 "bg-background/50 focus:outline-none focus:border-primary"
                                             )}
                                         >
@@ -852,7 +853,7 @@ export default function ApiPage() {
                                             {selectedEnvironment && url && hasEnvironmentVariables(url) && (
                                                 <div 
                                                     className={cn(
-                                                        "absolute inset-0 px-4 py-2 rounded-xl",
+                                                        "absolute inset-0 px-4 py-2 rounded-lg",
                                                         "flex items-center text-sm overflow-hidden font-mono"
                                                     )}
                                                     style={{ pointerEvents: 'none' }}
@@ -887,7 +888,7 @@ export default function ApiPage() {
                                                 onChange={(e) => setUrl(e.target.value)}
                                                 placeholder="https://api.example.com/endpoint or {{baseUrl}}/endpoint"
                                                 className={cn(
-                                                    "w-full px-4 py-2 rounded-xl border border-border/50",
+                                                    "w-full px-4 py-2 rounded-lg border border-border/50",
                                                     "bg-background/50 focus:outline-none focus:border-primary",
                                                     "relative z-10 font-mono text-sm text-foreground"
                                                 )}
@@ -993,7 +994,7 @@ export default function ApiPage() {
                                                 </div>
                                                 <button
                                                     onClick={() => removeHeaderRow(row.id)}
-                                                    className="px-2 text-red-500 hover:bg-red-500/20 rounded-lg"
+                                                    className="px-2 text-danger hover:bg-danger/20 rounded-lg"
                                                 >
                                                     ×
                                                 </button>
@@ -1082,7 +1083,7 @@ export default function ApiPage() {
                                                 </div>
                                                 <button
                                                     onClick={() => removeQueryRow(row.id)}
-                                                    className="px-2 text-red-500 hover:bg-red-500/20 rounded-lg"
+                                                    className="px-2 text-danger hover:bg-danger/20 rounded-lg"
                                                 >
                                                     ×
                                                 </button>
@@ -1103,7 +1104,7 @@ export default function ApiPage() {
                                             placeholder='{"key": "value"} or use {{variable}}'
                                             rows={10}
                                             className={cn(
-                                                "w-full px-4 py-2 rounded-xl border border-border/50 font-mono text-sm",
+                                                "w-full px-4 py-2 rounded-lg border border-border/50 font-mono text-sm",
                                                 "bg-background/50 focus:outline-none focus:border-primary"
                                             )}
                                         />
@@ -1111,7 +1112,7 @@ export default function ApiPage() {
                                 )}
 
                                 {error && (
-                                    <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-500 text-sm">
+                                    <div className="p-4 rounded-lg bg-danger/10 border border-danger/20 text-danger text-sm">
                                         {error}
                                     </div>
                                 )}
@@ -1156,14 +1157,14 @@ export default function ApiPage() {
                                         <div className="text-sm font-medium mb-2">Status</div>
                                         <div className={cn(
                                             "inline-block px-3 py-1 rounded-lg text-sm font-mono",
-                                            response.ok ? "bg-green-500/20 text-green-500" : "bg-red-500/20 text-red-500"
+                                            response.ok ? "bg-success/20 text-success" : "bg-danger/20 text-danger"
                                         )}>
                                             {response.status} {response.statusText}
                                         </div>
                                     </div>
                                     <div>
                                         <div className="text-sm font-medium mb-2">Body</div>
-                                        <pre className="p-4 rounded-xl bg-background/50 border border-border/50 text-xs font-mono overflow-x-auto">
+                                        <pre className="p-4 rounded-lg bg-background/50 border border-border/50 text-xs font-mono overflow-x-auto">
                                             {typeof response.data === 'string' 
                                                 ? response.data 
                                                 : JSON.stringify(response.data, null, 2)}
@@ -1183,7 +1184,7 @@ export default function ApiPage() {
             {/* Environment Modal */}
             {showEnvModal && (
                 <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-                    <div className="bg-background rounded-3xl p-6 max-w-2xl w-full max-h-[80vh] overflow-y-auto">
+                    <div className="bg-background rounded-xl p-6 max-w-2xl w-full max-h-[80vh] overflow-y-auto">
                         <div className="flex items-center justify-between mb-4">
                             <h2 className="text-xl font-semibold">Manage Environments</h2>
                             <button
@@ -1206,7 +1207,7 @@ export default function ApiPage() {
                                     onChange={(e) => setEnvName(e.target.value)}
                                     placeholder="e.g., Development, Production"
                                     className={cn(
-                                        "w-full px-4 py-2 rounded-xl border border-border/50",
+                                        "w-full px-4 py-2 rounded-lg border border-border/50",
                                         "bg-background/50 focus:outline-none focus:border-primary"
                                     )}
                                 />
@@ -1246,7 +1247,7 @@ export default function ApiPage() {
                                             />
                                             <button
                                                 onClick={() => setEnvVars(envVars.filter(v2 => v2.id !== v.id))}
-                                                className="px-2 text-red-500 hover:bg-red-500/20 rounded-lg"
+                                                className="px-2 text-danger hover:bg-danger/20 rounded-lg"
                                             >
                                                 ×
                                             </button>
@@ -1260,7 +1261,7 @@ export default function ApiPage() {
                                         <button
                                             onClick={updateEnvironment}
                                             className={cn(
-                                                "flex-1 px-4 py-2 rounded-xl",
+                                                "flex-1 px-4 py-2 rounded-lg",
                                                 "bg-primary text-background",
                                                 "hover:bg-primary/90 transition-all",
                                                 "font-medium"
@@ -1275,9 +1276,9 @@ export default function ApiPage() {
                                                 }
                                             }}
                                             className={cn(
-                                                "px-4 py-2 rounded-xl",
-                                                "bg-red-500 text-background",
-                                                "hover:bg-red-600 transition-all",
+                                                "px-4 py-2 rounded-lg",
+                                                "bg-danger text-background",
+                                                "hover:bg-danger/90 transition-all",
                                                 "font-medium"
                                             )}
                                         >
@@ -1288,7 +1289,7 @@ export default function ApiPage() {
                                     <button
                                         onClick={saveEnvironment}
                                         className={cn(
-                                            "w-full px-4 py-2 rounded-xl",
+                                            "w-full px-4 py-2 rounded-lg",
                                             "bg-primary text-background",
                                             "hover:bg-primary/90 transition-all",
                                             "font-medium"
@@ -1305,7 +1306,7 @@ export default function ApiPage() {
                                         {environments.map((env) => (
                                             <div
                                                 key={env._id}
-                                                className="p-3 rounded-xl bg-background/50 border border-border/30 flex items-center justify-between"
+                                                className="p-3 rounded-lg bg-background/50 border border-border/30 flex items-center justify-between"
                                             >
                                                 <div>
                                                     <div className="font-medium">{env.name} {env.isDefault && '(Default)'}</div>
@@ -1332,7 +1333,7 @@ export default function ApiPage() {
             {/* API List Modal (Mobile/Tablet) */}
             {showApiListModal && (
                 <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-                    <div className="bg-background rounded-3xl p-6 max-w-md w-full max-h-[80vh] overflow-y-auto">
+                    <div className="bg-background rounded-xl p-6 max-w-md w-full max-h-[80vh] overflow-y-auto">
                         <div className="flex items-center justify-between mb-4">
                             <h2 className="text-xl font-semibold">API Requests</h2>
                             <div className="flex items-center gap-2">
@@ -1356,7 +1357,7 @@ export default function ApiPage() {
                                 <div
                                     key={config._id}
                                     className={cn(
-                                        "p-3 rounded-xl cursor-pointer transition-all",
+                                        "p-3 rounded-lg cursor-pointer transition-all",
                                         selectedConfig?._id === config._id
                                             ? "bg-primary/20 border border-primary/50"
                                             : "bg-background/50 border border-border/30 hover:bg-background/80"
@@ -1381,7 +1382,7 @@ export default function ApiPage() {
                                                 e.stopPropagation();
                                                 handleDelete(config._id);
                                             }}
-                                            className="ml-2 p-1 rounded hover:bg-red-500/20 text-red-500"
+                                            className="ml-2 p-1 rounded hover:bg-danger/20 text-danger"
                                         >
                                             <Trash2 className="w-3 h-3" />
                                         </button>
@@ -1407,7 +1408,7 @@ export default function ApiPage() {
                         style={{ backgroundColor: 'transparent' }}
                     />
                     <div
-                        className="fixed z-50 bg-background border border-primary/30 rounded-xl p-4 shadow-2xl max-w-sm"
+                        className="fixed z-50 bg-background border border-primary/30 rounded-lg p-4 shadow-lg max-w-sm"
                         style={{
                             left: `${varPopup.x}px`,
                             top: `${varPopup.y}px`,
@@ -1447,7 +1448,7 @@ export default function ApiPage() {
                     onClick={() => setShowCurlModal(false)}
                 >
                     <div
-                        className="bg-background border border-border/50 rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col"
+                        className="bg-background border border-border/50 rounded-xl w-full max-w-2xl max-h-[90vh] flex flex-col"
                         onClick={(e) => e.stopPropagation()}
                     >
                         <div className="p-4 md:p-6 border-b border-border/50 flex items-center justify-between">
@@ -1479,13 +1480,13 @@ export default function ApiPage() {
                                 }}
                                 placeholder={`curl -X POST https://api.example.com/users \\\n  -H "Content-Type: application/json" \\\n  -d '{"name":"John"}'`}
                                 className={cn(
-                                    "w-full min-h-[200px] px-4 py-3 rounded-xl border border-border/50",
+                                    "w-full min-h-[200px] px-4 py-3 rounded-lg border border-border/50",
                                     "bg-background/50 focus:outline-none focus:border-primary",
                                     "font-mono text-xs resize-y"
                                 )}
                             />
                             {curlError && (
-                                <div className="text-sm text-red-500 bg-red-500/10 border border-red-500/30 rounded-lg px-3 py-2">
+                                <div className="text-sm text-danger bg-danger/10 border border-danger/30 rounded-lg px-3 py-2">
                                     {curlError}
                                 </div>
                             )}
@@ -1493,7 +1494,7 @@ export default function ApiPage() {
                         <div className="p-4 md:p-6 border-t border-border/50 flex justify-end gap-2">
                             <button
                                 onClick={() => setShowCurlModal(false)}
-                                className="px-4 py-2 rounded-xl bg-background/50 border border-border/50 hover:bg-background/80 text-sm font-medium"
+                                className="px-4 py-2 rounded-lg bg-background/50 border border-border/50 hover:bg-background/80 text-sm font-medium"
                             >
                                 Close
                             </button>

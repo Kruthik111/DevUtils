@@ -30,24 +30,24 @@ const COLUMNS: { key: Column; label: string; options?: readonly string[] }[] = [
 ];
 
 const badge: Record<string, string> = {
-  Urgent: "text-red-600 dark:text-red-400",
-  High: "text-orange-600 dark:text-orange-400",
-  Medium: "text-blue-600 dark:text-blue-400",
+  Urgent: "text-danger",
+  High: "text-warning",
+  Medium: "text-info",
   Low: "text-foreground/50",
-  Now: "text-red-600 dark:text-red-400",
-  ASAP: "text-orange-600 dark:text-orange-400",
-  Tomorrow: "text-blue-600 dark:text-blue-400",
+  Now: "text-danger",
+  ASAP: "text-warning",
+  Tomorrow: "text-info",
   Later: "text-foreground/50",
   Todo: "text-foreground/70",
-  InProgress: "text-yellow-600 dark:text-yellow-400",
-  Done: "text-green-600 dark:text-green-400",
+  InProgress: "text-warning",
+  Done: "text-success",
   Deferred: "text-foreground/50",
 };
 
 const selectClass =
   "rounded-lg border border-border bg-background px-2 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50";
 const inputClass =
-  "w-full rounded-xl border border-border bg-background px-4 py-2 text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50";
+  "w-full rounded-lg border border-border bg-background px-4 py-2 text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50";
 
 export default function TasksPage() {
   const [tasks, setTasks] = useState<Task[]>([]);
@@ -133,11 +133,11 @@ export default function TasksPage() {
     <div className="min-h-screen p-4 md:p-8">
       <div className="max-w-5xl mx-auto space-y-6">
         <div className="flex items-center gap-3">
-          <div className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-primary shadow-lg shadow-primary/20">
+          <div className="inline-flex items-center justify-center w-11 h-11 rounded-lg bg-primary">
             <ListTodo className="w-6 h-6 text-primary-foreground" />
           </div>
           <div className="flex-1">
-            <h1 className="text-2xl font-bold text-foreground">Task Manager</h1>
+            <h1 className="text-2xl font-semibold text-foreground">Task Manager</h1>
             <p className="text-sm text-foreground/60">
               {visible.length} of {tasks.length} task(s)
             </p>
@@ -147,7 +147,7 @@ export default function TasksPage() {
         {/* Add form */}
         <form
           onSubmit={addTask}
-          className="bg-background/80 border border-border/50 rounded-2xl p-4 md:p-6 space-y-3 shadow-sm"
+          className="bg-background/80 border border-border/50 rounded-xl p-4 md:p-6 space-y-3 shadow-sm"
         >
           <input
             className={inputClass}
@@ -193,7 +193,7 @@ export default function TasksPage() {
             </select>
             <button
               type="submit"
-              className="ml-auto flex items-center gap-2 px-5 py-2 rounded-xl bg-primary text-primary-foreground font-semibold hover:bg-primary/90"
+              className="ml-auto flex items-center gap-2 px-5 py-2 rounded-lg bg-primary text-primary-foreground font-semibold hover:bg-primary/90"
             >
               <Plus className="w-4 h-4" />
               Add Task
@@ -206,7 +206,7 @@ export default function TasksPage() {
           <Loading />
         ) : (
           // no overflow-x on this wrapper on purpose: it would clip the filter popovers
-          <div className="border border-border rounded-2xl">
+          <div className="border border-border rounded-xl">
             <table className="w-full text-left">
               <thead>
                 <tr className="border-b border-border bg-foreground/5">
@@ -241,7 +241,7 @@ export default function TasksPage() {
                           <>
                             {/* click-away backdrop */}
                             <div className="fixed inset-0 z-10" onClick={() => setOpenFilter(null)} />
-                            <div className="absolute top-full left-0 z-20 mt-1 w-40 rounded-xl border border-border bg-background shadow-lg p-2 space-y-1">
+                            <div className="absolute top-full left-0 z-20 mt-1 w-40 rounded-lg border border-border bg-background shadow-lg p-2 space-y-1">
                               {col.options.map((opt) => (
                                 <label
                                   key={opt}
@@ -344,7 +344,7 @@ export default function TasksPage() {
                         <button
                           onClick={() => deleteTask(task.id)}
                           aria-label={`Delete task ${task.title}`}
-                          className="p-2 rounded-lg text-foreground/50 hover:text-red-500 hover:bg-red-500/10"
+                          className="p-2 rounded-lg text-foreground/50 hover:text-danger hover:bg-danger/10"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>

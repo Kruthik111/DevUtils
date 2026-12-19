@@ -117,32 +117,32 @@ export default function LoadTestPage() {
     <div className="min-h-screen p-4 md:p-8 bg-background">
       <div className="max-w-[1800px] mx-auto grid grid-cols-1 lg:grid-cols-[minmax(340px,420px)_1fr] gap-6 items-start">
         {/* Setup */}
-        <div className="bg-background border border-border rounded-xl p-5 shadow-sm">
-          <div className="text-sm font-bold text-foreground/90 mb-4">REQUEST</div>
+        <div className="bg-background border border-border rounded-lg p-5 shadow-sm">
+          <div className="text-sm font-semibold text-foreground/90 mb-4">Request</div>
 
-          <label className="text-xs font-bold uppercase tracking-wider text-foreground/60">Paste curl</label>
+          <label className="text-xs font-semibold text-foreground/60">Paste curl</label>
           <textarea
             value={curl}
             onChange={(e) => setCurl(e.target.value)}
             spellCheck={false}
             placeholder="curl --location 'https://api.example.com/things' --header 'Authorization: JWT ...'"
-            className="mt-2 w-full h-44 rounded-xl border border-border bg-secondary/40 p-3 font-mono text-xs outline-none focus:border-primary/60"
+            className="mt-2 w-full h-44 rounded-lg border border-border bg-secondary/40 p-3 font-mono text-xs outline-none focus:border-primary/60"
           />
 
           <div className="grid grid-cols-2 gap-3 mt-4">
             <div>
-              <label className="text-xs font-bold uppercase tracking-wider text-foreground/60">Requests</label>
+              <label className="text-xs font-semibold text-foreground/60">Requests</label>
               <input
                 type="number"
                 min={1}
                 max={200}
                 value={count}
                 onChange={(e) => setCount(+e.target.value)}
-                className="mt-2 w-full rounded-xl border border-border bg-secondary/40 px-3 py-2 text-sm outline-none focus:border-primary/60"
+                className="mt-2 w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 text-sm outline-none focus:border-primary/60"
               />
             </div>
             <div>
-              <label className="text-xs font-bold uppercase tracking-wider text-foreground/60">Max concurrent</label>
+              <label className="text-xs font-semibold text-foreground/60">Max concurrent</label>
               <input
                 type="number"
                 min={1}
@@ -150,7 +150,7 @@ export default function LoadTestPage() {
                 disabled={mode === "sequential"}
                 value={concurrency}
                 onChange={(e) => setConcurrency(+e.target.value)}
-                className="mt-2 w-full rounded-xl border border-border bg-secondary/40 px-3 py-2 text-sm outline-none focus:border-primary/60 disabled:opacity-40"
+                className="mt-2 w-full rounded-lg border border-border bg-secondary/40 px-3 py-2 text-sm outline-none focus:border-primary/60 disabled:opacity-40"
               />
             </div>
           </div>
@@ -164,7 +164,7 @@ export default function LoadTestPage() {
                 key={id}
                 onClick={() => setMode(id)}
                 className={cn(
-                  "flex items-center gap-2 rounded-xl border px-3 py-2.5 text-xs font-bold uppercase tracking-wider transition-colors",
+                  "flex items-center gap-2 rounded-lg border px-3 py-2.5 text-xs font-semibold transition-colors",
                   mode === id ? "border-primary/40 bg-primary/10 text-primary" : "border-border text-foreground/60 hover:bg-secondary"
                 )}
               >
@@ -176,14 +176,14 @@ export default function LoadTestPage() {
 
           <button
             onClick={running ? () => abortRef.current?.abort() : run}
-            className="mt-4 w-full rounded-xl bg-primary px-4 py-2.5 text-sm font-bold text-primary-foreground flex items-center justify-center gap-2 hover:opacity-90"
+            className="mt-4 w-full rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground flex items-center justify-center gap-2 hover:opacity-90"
           >
             {running ? <Loader2 className="w-4 h-4 animate-spin" /> : <Play className="w-4 h-4" />}
             {running ? "Stop" : "Run test"}
           </button>
 
           {parsed && (
-            <div className="mt-4 rounded-xl border border-border bg-secondary/30 p-3 font-mono text-[11px] text-foreground/60 break-all max-h-40 overflow-auto">
+            <div className="mt-4 rounded-lg border border-border bg-secondary/30 p-3 font-mono text-xs text-foreground/60 break-all max-h-40 overflow-auto">
               <div className="text-foreground/90">{parsed.method} {parsed.url}</div>
               {Object.entries(parsed.headers).map(([k, v]) => (
                 <div key={k}>{k}: {v.slice(0, 70)}{v.length > 70 ? "…" : ""}</div>
@@ -193,8 +193,8 @@ export default function LoadTestPage() {
         </div>
 
         {/* Report */}
-        <div className="bg-background border border-border rounded-xl p-5 shadow-sm">
-          <div className="text-sm font-bold text-foreground/90 mb-4">REPORT</div>
+        <div className="bg-background border border-border rounded-lg p-5 shadow-sm">
+          <div className="text-sm font-semibold text-foreground/90 mb-4">Report</div>
 
           {!stats ? (
             <div className="text-sm text-foreground/50">Run a test to see results.</div>
@@ -215,9 +215,9 @@ export default function LoadTestPage() {
                   ["p99", fmt(stats.p99)],
                   ["Max", fmt(stats.max)],
                 ].map(([label, value]) => (
-                  <div key={label} className="rounded-xl border border-border bg-secondary/30 px-3 py-2.5">
-                    <div className="text-[10px] font-bold uppercase tracking-wider text-foreground/50">{label}</div>
-                    <div className={cn("text-lg font-bold", label === "Failed" && stats.failed > 0 && "text-red-500", label === "Success" && "text-green-600")}>
+                  <div key={label} className="rounded-lg border border-border bg-secondary/30 px-3 py-2.5">
+                    <div className="text-xs font-semibold text-foreground/50">{label}</div>
+                    <div className={cn("text-lg font-semibold", label === "Failed" && stats.failed > 0 && "text-danger", label === "Success" && "text-success")}>
                       {value}
                     </div>
                   </div>
@@ -230,7 +230,7 @@ export default function LoadTestPage() {
                     key={r.i}
                     title={`#${r.i + 1} · ${r.error ?? r.status} · ${fmt(r.ms)}`}
                     style={{ height: `${Math.max(3, (r.ms / maxMs) * 100)}%` }}
-                    className={cn("w-1.5 shrink-0 rounded-t-sm", isOk(r) ? "bg-primary" : "bg-red-500")}
+                    className={cn("w-1.5 shrink-0 rounded-t-sm", isOk(r) ? "bg-primary" : "bg-danger")}
                   />
                 ))}
               </div>
@@ -240,7 +240,7 @@ export default function LoadTestPage() {
                   {stats.codes.map(([code, n]) => (
                     <tr key={code} className="border-b border-border">
                       <td className="py-1.5 pr-8 font-mono">{code}</td>
-                      <td className="py-1.5 text-right font-bold">{n}</td>
+                      <td className="py-1.5 text-right font-semibold">{n}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -260,7 +260,7 @@ export default function LoadTestPage() {
                     {results.map((r) => (
                       <tr key={r.i} className="border-t border-border">
                         <td className="py-1.5 pr-6">{r.i + 1}</td>
-                        <td className={cn("py-1.5 pr-6", isOk(r) ? "text-green-600" : "text-red-500")}>{r.error ?? r.status}</td>
+                        <td className={cn("py-1.5 pr-6", isOk(r) ? "text-success" : "text-danger")}>{r.error ?? r.status}</td>
                         <td className="py-1.5 pr-6 text-right">{fmt(r.ms)}</td>
                         <td className="py-1.5 text-right">{r.bytes}</td>
                       </tr>
@@ -270,7 +270,7 @@ export default function LoadTestPage() {
               </div>
 
               {firstSample && (
-                <pre className="mt-5 max-h-60 overflow-auto rounded-xl border border-border bg-secondary/30 p-3 text-[11px] whitespace-pre-wrap break-all">
+                <pre className="mt-5 max-h-60 overflow-auto rounded-lg border border-border bg-secondary/30 p-3 text-xs whitespace-pre-wrap break-all">
                   {firstSample}
                 </pre>
               )}

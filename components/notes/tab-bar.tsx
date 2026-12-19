@@ -91,7 +91,7 @@ export function TabBar({
                                 e.stopPropagation();
                                 onDeleteTab(tab.id);
                             }}
-                            className="opacity-0 group-hover:opacity-100 p-1 rounded hover:bg-red-500/20 transition-all"
+                            className="opacity-0 group-hover:opacity-100 p-1 rounded hover:bg-danger/20 transition-all"
                             title="Delete tab"
                         >
                             <X className="w-3 h-3" />

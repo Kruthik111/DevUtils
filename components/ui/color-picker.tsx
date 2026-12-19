@@ -26,7 +26,7 @@ export function ColorPicker({ value, onChange, label }: ColorPickerProps) {
           onClick={handleClick}
           className={cn(
             "w-10 h-10 rounded-lg border-2 border-border/50",
-            "hover:scale-105 active:scale-95 transition-all",
+            " active:scale-95 transition-all",
             "shadow-sm"
           )}
           style={{ backgroundColor: value }}

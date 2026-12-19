@@ -240,7 +240,7 @@ export default function NotesPage() {
     if (!data) return;
     // Limit to maximum 2 groups
     if (data.groups.length >= 2) {
-      alert('You can have at most 2 groups. Please delete a group before creating a new one.');
+      toast.error('You can have at most 2 groups. Please delete a group before creating a new one.');
       return;
     }
 
@@ -307,7 +307,7 @@ export default function NotesPage() {
       setDeletingGroupId(null);
     } catch (error) {
       console.error('Error deleting group:', error);
-      alert('Failed to delete group. Please try again.');
+      toast.error('Failed to delete group. Please try again.');
     }
   };
 
@@ -1192,7 +1192,7 @@ export default function NotesPage() {
                   className="fixed inset-0 z-10"
                   onClick={() => setShowSortMenu(false)}
                 />
-                <div className="absolute right-0 mt-2 w-48 bg-background border border-border rounded-lg shadow-xl z-20 py-2">
+                <div className="absolute right-0 mt-2 w-48 bg-background border border-border rounded-lg shadow-lg z-20 py-2">
                   <button
                     onClick={() => {
                       setSortMode('custom');

@@ -18,7 +18,7 @@ function MainContent({ children }: { children: React.ReactNode }) {
   return (
     <main
       className={cn(
-        "pt-14 min-h-screen bg-background transition-[padding] duration-500 ease-in-out",
+        "pt-14 min-h-screen bg-background transition-[padding] duration-200 ease-in-out",
         isCollapsed ? "md:pl-16" : "md:pl-64"
       )}
     >
@@ -32,14 +32,10 @@ function MainContent({ children }: { children: React.ReactNode }) {
 export function LayoutWrapper({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const isLoginPage = pathname.startsWith("/login") || pathname.startsWith("/signin");
-  const isLandingPage = pathname === "/";
   
-  // Pages that should have footer
-  const pagesWithFooter = ["/notes", "/api", "/profile"];
-  const shouldShowFooter = pagesWithFooter.some(page => pathname.startsWith(page));
 
-  // On login/signin page or landing page, hide sidebar and navbar
-  if (isLoginPage || isLandingPage) {
+  // On login/signin page, hide sidebar and navbar
+  if (isLoginPage) {
     return <div className="w-full h-full">{children}</div>;
   }
 

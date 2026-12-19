@@ -42,22 +42,22 @@ export function ConfirmDialog({
 
     const defaultConfirmText = showCancel ? (confirmText || "Confirm") : (confirmText || "OK");
     const confirmButtonClass = destructive
-        ? "px-6 py-2 rounded-lg bg-red-600 text-white hover:bg-red-700 transition-all font-medium"
-        : "px-6 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition-all font-medium";
+        ? "px-6 py-2 rounded-lg bg-danger text-background hover:bg-danger/90 transition-all font-medium"
+        : "px-6 py-2 rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 transition-all font-medium";
 
     return (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
             {/* Backdrop */}
             <div
-                className="absolute inset-0 bg-black/50 backdrop-blur-md"
+                className="absolute inset-0 bg-black/50 backdrop-blur-sm"
                 onClick={onCancel}
             />
 
             {/* Dialog */}
-            <div className="relative bg-background border border-border/50 rounded-2xl shadow-2xl max-w-md w-full animate-in fade-in zoom-in duration-200">
+            <div className="relative bg-background border border-border/50 rounded-xl max-w-md w-full animate-in fade-in zoom-in duration-200">
                 {/* Header with X close */}
                 <div className="flex items-center justify-between px-6 py-4 border-b border-border/30">
-                    <h2 className="text-xl font-bold">{title}</h2>
+                    <h2 className="text-xl font-semibold">{title}</h2>
                     <button aria-label="Close"
                         onClick={onCancel}
                         className="p-2 rounded-lg hover:bg-foreground/5 transition-colors"

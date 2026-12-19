@@ -96,7 +96,7 @@ export default function QRGeneratorPage() {
       <div className="max-w-6xl mx-auto">
         
         <div className="mb-8">
-          <h1 className="text-3xl font-bold mb-2 flex items-center gap-3">
+          <h1 className="text-3xl font-semibold mb-2 flex items-center gap-3">
             <QrCode className="w-8 h-8 text-primary" />
             Advanced QR Generator
           </h1>
@@ -109,10 +109,10 @@ export default function QRGeneratorPage() {
           <div className="lg:col-span-7 space-y-6 order-2 lg:order-none">
             
             {/* Mobile Tab Switcher */}
-            <div className="lg:hidden flex gap-0 border border-border rounded-xl overflow-hidden mb-2">
+            <div className="lg:hidden flex gap-0 border border-border rounded-lg overflow-hidden mb-2">
               <button
                 onClick={() => setActiveTab("content")}
-                className={`flex-1 flex items-center justify-center gap-2 py-3 text-sm font-bold transition-all ${
+                className={`flex-1 flex items-center justify-center gap-2 py-3 text-sm font-semibold transition-all ${
                   activeTab === "content"
                     ? "bg-primary/10 text-primary border-b-2 border-primary"
                     : "bg-background text-foreground/60 hover:text-foreground/60"
@@ -123,7 +123,7 @@ export default function QRGeneratorPage() {
               </button>
               <button
                 onClick={() => setActiveTab("design")}
-                className={`flex-1 flex items-center justify-center gap-2 py-3 text-sm font-bold transition-all ${
+                className={`flex-1 flex items-center justify-center gap-2 py-3 text-sm font-semibold transition-all ${
                   activeTab === "design"
                     ? "bg-primary/10 text-primary border-b-2 border-primary"
                     : "bg-background text-foreground/60 hover:text-foreground/60"
@@ -135,15 +135,15 @@ export default function QRGeneratorPage() {
             </div>
 
             {/* Input Section - Content Tab on mobile, always visible on desktop */}
-            <div className={`bg-background border border-border rounded-xl p-5 shadow-sm ${activeTab !== "content" ? "hidden lg:block" : ""}`}>
-              <div className="flex items-center gap-2 text-sm font-bold text-foreground/90 mb-4 uppercase tracking-wider">
+            <div className={`bg-background border border-border rounded-lg p-5 shadow-sm ${activeTab !== "content" ? "hidden lg:block" : ""}`}>
+              <div className="flex items-center gap-2 text-sm font-semibold text-foreground/90 mb-4 ">
                 <Type className="w-4 h-4 text-primary" />
                 Content & Branding
               </div>
               
               <div className="space-y-4">
                 <div>
-                  <label className="text-xs text-foreground/60 mb-1.5 block">QR TEXT OR URL</label>
+                  <label className="text-xs text-foreground/60 mb-1.5 block">QR text or URL</label>
                   <input
                     value={text}
                     onChange={(e) => setText(e.target.value)}
@@ -152,7 +152,7 @@ export default function QRGeneratorPage() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs text-foreground/60 mb-1.5 block">CUSTOM TITLE (APPEARS ON TOP)</label>
+                  <label className="text-xs text-foreground/60 mb-1.5 block">Custom title (appears on top)</label>
                   <input
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
@@ -164,23 +164,23 @@ export default function QRGeneratorPage() {
             </div>
 
             {/* Styling Section - Design Tab on mobile, always visible on desktop */}
-            <div className={`bg-background border border-border rounded-xl p-5 shadow-sm ${activeTab !== "design" ? "hidden lg:block" : ""}`}>
-              <div className="flex items-center gap-2 text-sm font-bold text-foreground/90 mb-6 uppercase tracking-wider">
+            <div className={`bg-background border border-border rounded-lg p-5 shadow-sm ${activeTab !== "design" ? "hidden lg:block" : ""}`}>
+              <div className="flex items-center gap-2 text-sm font-semibold text-foreground/90 mb-6 ">
                 <Palette className="w-4 h-4 text-primary" />
                 Theme & Colors
               </div>
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <ColorPicker label="QR FOREGROUND" value={fgColor} onChange={setFgColor} />
-                <ColorPicker label="QR BACKGROUND" value={bgColor} onChange={setBgColor} />
-                <ColorPicker label="CONTAINER BG" value={containerBg} onChange={setContainerBg} />
-                <ColorPicker label="BORDER COLOR" value={borderColor} onChange={setBorderColor} />
+                <ColorPicker label="QR foreground" value={fgColor} onChange={setFgColor} />
+                <ColorPicker label="QR background" value={bgColor} onChange={setBgColor} />
+                <ColorPicker label="Container background" value={containerBg} onChange={setContainerBg} />
+                <ColorPicker label="Border color" value={borderColor} onChange={setBorderColor} />
               </div>
             </div>
 
             {/* Border & Options Section - Design Tab on mobile, always visible on desktop */}
-            <div className={`bg-background border border-border rounded-xl p-5 shadow-sm ${activeTab !== "design" ? "hidden lg:block" : ""}`}>
-              <div className="flex items-center gap-2 text-sm font-bold text-foreground/90 mb-6 uppercase tracking-wider">
+            <div className={`bg-background border border-border rounded-lg p-5 shadow-sm ${activeTab !== "design" ? "hidden lg:block" : ""}`}>
+              <div className="flex items-center gap-2 text-sm font-semibold text-foreground/90 mb-6 ">
                 <Square className="w-4 h-4 text-primary" />
                 Border & Layout
               </div>
@@ -188,13 +188,13 @@ export default function QRGeneratorPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div className="space-y-6">
                   <div>
-                    <label className="text-xs text-foreground/60 mb-3 block">SHEET TYPE</label>
+                    <label className="text-xs text-foreground/60 mb-3 block">Sheet type</label>
                     <div className="flex flex-wrap gap-2">
                       {(["square", "a4", "minimal"] as const).map((t) => (
                         <button
                           key={t}
                           onClick={() => setSheetType(t)}
-                          className={`px-3 py-1.5 rounded-md text-[10px] font-bold uppercase transition-all ${sheetType === t ? "bg-primary text-primary-foreground shadow-lg" : "bg-secondary text-foreground/60 hover:text-foreground hover:bg-accent"}`}
+                          className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-all ${sheetType === t ? "bg-primary text-primary-foreground" : "bg-secondary text-foreground/60 hover:text-foreground hover:bg-accent"}`}
                         >
                           {t}
                         </button>
@@ -212,13 +212,13 @@ export default function QRGeneratorPage() {
                   </div>
                   
                   <div>
-                    <label className="text-xs text-foreground/60 mb-3 block">BORDER STYLE</label>
+                    <label className="text-xs text-foreground/60 mb-3 block">Border style</label>
                     <div className="flex flex-wrap gap-2">
                       {borderStyles.map((s) => (
                         <button
                           key={s}
                           onClick={() => setBorderStyle(s)}
-                          className={`px-3 py-1.5 rounded-md text-[10px] font-bold uppercase transition-all ${borderStyle === s ? "bg-primary text-primary-foreground shadow-lg" : "bg-secondary text-foreground/60 hover:text-foreground hover:bg-accent"}`}
+                          className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-all ${borderStyle === s ? "bg-primary text-primary-foreground" : "bg-secondary text-foreground/60 hover:text-foreground hover:bg-accent"}`}
                         >
                           {s}
                         </button>
@@ -244,9 +244,9 @@ export default function QRGeneratorPage() {
 
           {/* Preview & Download - 5 columns */}
           <div className="lg:col-span-5 space-y-6 order-1 lg:order-none">
-            <div className="bg-background border border-border rounded-xl p-6 flex flex-col items-center shadow-xl">
+            <div className="bg-background border border-border rounded-lg p-6 flex flex-col items-center">
               <div className="w-full flex justify-between items-center mb-6">
-                <div className="text-[10px] font-bold text-foreground/60 uppercase tracking-widest">LIVE PREVIEW</div>
+                <div className="text-xs font-semibold text-foreground/60 ">Live preview</div>
                 <div className="flex gap-1.5">
                   <div className="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
                   <div className="w-2 h-2 rounded-full bg-primary/40"></div>
@@ -275,7 +275,7 @@ export default function QRGeneratorPage() {
                 >
                   <div className="flex flex-col items-center justify-center h-full w-full">
                     {title && (
-                      <div className="text-center font-bold mb-6 wrap-break-word w-full px-2" style={{ color: fgColor }}>
+                      <div className="text-center font-semibold mb-6 wrap-break-word w-full px-2" style={{ color: fgColor }}>
                         {title}
                       </div>
                     )}
@@ -291,7 +291,7 @@ export default function QRGeneratorPage() {
                     </div>
 
                     {showText && text && (
-                      <div className="mt-6 text-[10px] font-medium break-all text-center opacity-60 w-full px-4" style={{ color: fgColor }}>
+                      <div className="mt-6 text-xs font-medium break-all text-center opacity-60 w-full px-4" style={{ color: fgColor }}>
                         {text}
                       </div>
                     )}
@@ -299,8 +299,8 @@ export default function QRGeneratorPage() {
 
                   {/* Watermark */}
                   <div className="absolute bottom-2 right-3 flex items-center gap-1 opacity-40 pointer-events-none">
-                    <span className="text-[8px] font-bold" style={{ color: fgColor }}>Created with</span>
-                    <span className="text-[8px] font-black" style={{ color: borderColor }}>DevUtils</span>
+                    <span className="text-xs font-semibold" style={{ color: fgColor }}>Created with</span>
+                    <span className="text-xs font-semibold" style={{ color: borderColor }}>DevUtils</span>
                   </div>
                 </div>
               </div>
@@ -309,22 +309,22 @@ export default function QRGeneratorPage() {
               <div className="w-full mt-8 grid-cols-1 gap-3 hidden lg:grid">
                 <button 
                   onClick={() => handleDownload("png")}
-                  className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-sm py-3 rounded-xl flex items-center justify-center gap-2 transition-all shadow-lg"
+                  className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-sm py-3 rounded-lg flex items-center justify-center gap-2 transition-all"
                 >
-                  <ImageIcon className="w-4 h-4" /> DOWNLOAD PNG IMAGE
+                  <ImageIcon className="w-4 h-4" /> Download PNG
                 </button>
                 <div className="grid grid-cols-2 gap-3">
                   <button 
                     onClick={() => handleDownload("pdf")}
-                    className="bg-secondary border border-border hover:bg-accent text-foreground/80 font-bold text-xs py-3 rounded-xl flex items-center justify-center gap-2 transition-all"
+                    className="bg-secondary border border-border hover:bg-accent text-foreground/80 font-semibold text-xs py-3 rounded-lg flex items-center justify-center gap-2 transition-all"
                   >
-                    <FileText className="w-4 h-4 text-primary" /> PDF DOC
+                    <FileText className="w-4 h-4 text-primary" /> PDF
                   </button>
                   <button 
                     onClick={() => handleDownload("html")}
-                    className="bg-secondary border border-border hover:bg-accent text-foreground/80 font-bold text-xs py-3 rounded-xl flex items-center justify-center gap-2 transition-all"
+                    className="bg-secondary border border-border hover:bg-accent text-foreground/80 font-semibold text-xs py-3 rounded-lg flex items-center justify-center gap-2 transition-all"
                   >
-                    <Code className="w-4 h-4 text-primary" /> HTML CODE
+                    <Code className="w-4 h-4 text-primary" /> HTML
                   </button>
                 </div>
               </div>
@@ -335,22 +335,22 @@ export default function QRGeneratorPage() {
           <div className="w-full grid grid-cols-1 gap-3 order-3 lg:hidden">
             <button 
               onClick={() => handleDownload("png")}
-              className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-sm py-3 rounded-xl flex items-center justify-center gap-2 transition-all shadow-lg"
+              className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-sm py-3 rounded-lg flex items-center justify-center gap-2 transition-all"
             >
-              <ImageIcon className="w-4 h-4" /> DOWNLOAD PNG IMAGE
+              <ImageIcon className="w-4 h-4" /> Download PNG
             </button>
             <div className="grid grid-cols-2 gap-3">
               <button 
                 onClick={() => handleDownload("pdf")}
-                className="bg-secondary border border-border hover:bg-accent text-foreground/80 font-bold text-xs py-3 rounded-xl flex items-center justify-center gap-2 transition-all"
+                className="bg-secondary border border-border hover:bg-accent text-foreground/80 font-semibold text-xs py-3 rounded-lg flex items-center justify-center gap-2 transition-all"
               >
-                <FileText className="w-4 h-4 text-primary" /> PDF DOC
+                <FileText className="w-4 h-4 text-primary" /> PDF
               </button>
               <button 
                 onClick={() => handleDownload("html")}
-                className="bg-secondary border border-border hover:bg-accent text-foreground/80 font-bold text-xs py-3 rounded-xl flex items-center justify-center gap-2 transition-all"
+                className="bg-secondary border border-border hover:bg-accent text-foreground/80 font-semibold text-xs py-3 rounded-lg flex items-center justify-center gap-2 transition-all"
               >
-                <Code className="w-4 h-4 text-primary" /> HTML CODE
+                <Code className="w-4 h-4 text-primary" /> HTML
               </button>
             </div>
           </div>
@@ -364,7 +364,7 @@ export default function QRGeneratorPage() {
 function ColorPicker({ label, value, onChange }: { label: string, value: string, onChange: (v: string) => void }) {
   return (
     <div>
-      <label className="text-[10px] font-bold text-foreground/60 mb-2 block tracking-widest uppercase">{label}</label>
+      <label className="text-xs font-semibold text-foreground/60 mb-2 block ">{label}</label>
       <div className="flex items-center gap-3">
         <div className="relative w-10 h-10 shrink-0 border border-foreground/10 rounded-lg overflow-hidden cursor-pointer group">
           <input 
@@ -391,7 +391,7 @@ function OptionToggle({ label, active, onToggle }: { label: string, active: bool
       onClick={onToggle}
       className={`w-full flex items-center justify-between p-3 rounded-lg border transition-all ${active ? "bg-primary/10 border-primary/30" : "bg-secondary border-border hover:bg-accent"}`}
     >
-      <span className={`text-xs font-bold ${active ? "text-foreground" : "text-foreground/60"}`}>{label}</span>
+      <span className={`text-xs font-semibold ${active ? "text-foreground" : "text-foreground/60"}`}>{label}</span>
       <div className={`w-5 h-5 rounded-md flex items-center justify-center transition-all ${active ? "bg-primary text-primary-foreground" : "bg-background border border-foreground/5"}`}>
         {active && <Check className="w-3.5 h-3.5" />}
       </div>

@@ -182,13 +182,13 @@ export default function ProfilePage() {
   return (
     <div className="p-8">
       <div className="max-w-4xl mx-auto">
-        <h1 className="text-3xl font-bold mb-6">Profile</h1>
+        <h1 className="text-3xl font-semibold mb-6">Profile</h1>
 
         <div className="space-y-6">
           {/* Profile Name */}
-          <div className="bg-background/80 backdrop-blur-xl border border-border/50 rounded-3xl p-6 shadow-xl">
+          <div className="bg-background/80 border border-border/50 rounded-xl p-6">
             <div className="flex items-center gap-4 mb-4">
-              <div className="w-16 h-16 rounded-full bg-primary flex items-center justify-center text-primary-foreground shadow-lg shadow-primary/20">
+              <div className="w-16 h-16 rounded-full bg-primary flex items-center justify-center text-primary-foreground">
                 <User className="w-8 h-8" />
               </div>
               <div className="flex-1">
@@ -200,7 +200,7 @@ export default function ProfilePage() {
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Enter your name"
                       className={cn(
-                        "flex-1 px-4 py-2 rounded-xl border border-border/50",
+                        "flex-1 px-4 py-2 rounded-lg border border-border/50",
                         "bg-background/50 focus:outline-none focus:border-primary",
                         "text-lg font-semibold"
                       )}
@@ -217,7 +217,7 @@ export default function ProfilePage() {
                     <button
                       onClick={saveProfile}
                       className={cn(
-                        "px-4 py-2 rounded-xl text-sm font-medium",
+                        "px-4 py-2 rounded-lg text-sm font-medium",
                         "bg-primary text-primary-foreground",
                         "hover:bg-primary/90 transition-all"
                       )}
@@ -230,7 +230,7 @@ export default function ProfilePage() {
                         setName(session?.user?.name || "");
                       }}
                       className={cn(
-                        "px-4 py-2 rounded-xl text-sm font-medium",
+                        "px-4 py-2 rounded-lg text-sm font-medium",
                         "border border-border/50 hover:bg-background/80 transition-all"
                       )}
                     >
@@ -239,7 +239,7 @@ export default function ProfilePage() {
                   </div>
                 ) : (
                   <div>
-                    <h2 className="text-2xl font-bold mb-1">
+                    <h2 className="text-2xl font-semibold mb-1">
                       {name || "Your Name"}
                     </h2>
                     <button
@@ -255,7 +255,7 @@ export default function ProfilePage() {
           </div>
 
           {/* Storage Usage */}
-          <div className="bg-background/80 backdrop-blur-xl border border-border/50 rounded-3xl p-6 shadow-xl">
+          <div className="bg-background/80 border border-border/50 rounded-xl p-6">
             <h2 className="text-xl font-semibold mb-4">LocalStorage Usage</h2>
             <div className="flex items-center gap-6">
               <div className="relative w-32 h-32">
@@ -279,11 +279,11 @@ export default function ProfilePage() {
                     strokeDasharray={circumference}
                     strokeDashoffset={offset}
                     className={cn(
-                      "transition-all duration-300",
+                      "transition-all duration-200",
                       storagePercentage > 80
-                        ? "text-red-500"
+                        ? "text-danger"
                         : storagePercentage > 50
-                          ? "text-yellow-500"
+                          ? "text-warning"
                           : "text-primary"
                     )}
                     strokeLinecap="round"
@@ -291,7 +291,7 @@ export default function ProfilePage() {
                 </svg>
                 <div className="absolute inset-0 flex items-center justify-center">
                   <div className="text-center">
-                    <div className="text-2xl font-bold">{Number(storagePercentage).toPrecision(1)}%</div>
+                    <div className="text-2xl font-semibold">{Number(storagePercentage).toPrecision(1)}%</div>
                     <div className="text-xs text-foreground/60">Used</div>
                   </div>
                 </div>
@@ -316,7 +316,7 @@ export default function ProfilePage() {
           </div>
 
           {/* Export/Import */}
-          <div className="bg-background/80 backdrop-blur-xl border border-border/50 rounded-3xl p-6 shadow-xl">
+          <div className="bg-background/80 border border-border/50 rounded-xl p-6">
             <h2 className="text-xl font-semibold mb-4">Backup & Restore</h2>
             <div className="space-y-4">
               <div className="flex items-center gap-4">
@@ -324,7 +324,7 @@ export default function ProfilePage() {
                   onClick={exportDbBackup}
                   disabled={isExporting}
                   className={cn(
-                    "flex items-center gap-2 px-6 py-3 rounded-xl",
+                    "flex items-center gap-2 px-6 py-3 rounded-lg",
                     "bg-primary text-primary-foreground",
                     "hover:bg-primary/90 transition-all",
                     "font-medium",
@@ -342,7 +342,7 @@ export default function ProfilePage() {
               <div className="flex items-center gap-4">
                 <label
                   className={cn(
-                    "flex items-center gap-2 px-6 py-3 rounded-xl cursor-pointer",
+                    "flex items-center gap-2 px-6 py-3 rounded-lg cursor-pointer",
                     "bg-background border-2 border-border/50",
                     "hover:bg-primary/10 hover:border-primary/50 transition-all",
                     "font-medium",
@@ -367,15 +367,15 @@ export default function ProfilePage() {
           </div>
 
           {/* Clear Storage */}
-          <div className="bg-background/80 backdrop-blur-xl border border-border/50 rounded-3xl p-6 shadow-xl">
+          <div className="bg-background/80 border border-border/50 rounded-xl p-6">
             <h2 className="text-xl font-semibold mb-4">Danger Zone</h2>
             <div className="flex items-center gap-4">
               <button
                 onClick={() => setShowClearConfirm(true)}
                 className={cn(
-                  "flex items-center gap-2 px-6 py-3 rounded-xl",
-                  "bg-red-500/10 text-red-500 border-2 border-red-500/20",
-                  "hover:bg-red-500/20 transition-all",
+                  "flex items-center gap-2 px-6 py-3 rounded-lg",
+                  "bg-danger/10 text-danger border-2 border-danger/20",
+                  "hover:bg-danger/20 transition-all",
                   "font-medium"
                 )}
               >

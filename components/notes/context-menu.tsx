@@ -42,7 +42,7 @@ export function ContextMenu({ x, y, onEdit, onFocus, onDelete, onClose, isEnvCop
     return (
         <div
             ref={menuRef}
-            className="fixed z-50 bg-background border border-border/50 rounded-lg shadow-xl py-1 min-w-[160px] animate-in fade-in zoom-in duration-100"
+            className="fixed z-50 bg-background border border-border/50 rounded-lg shadow-lg py-1 min-w-[160px] animate-in fade-in zoom-in duration-100"
             style={{ left: x, top: y }}
         >
             <button
@@ -75,7 +75,7 @@ export function ContextMenu({ x, y, onEdit, onFocus, onDelete, onClose, isEnvCop
                     }}
                     className="w-full px-4 py-2 text-left hover:bg-foreground/5 transition-colors flex items-center gap-2 text-sm"
                 >
-                    <Crosshair className={`w-4 h-4 ${isEnvCopyTarget ? 'text-orange-500' : ''}`} />
+                    <Crosshair className={`w-4 h-4 ${isEnvCopyTarget ? 'text-warning' : ''}`} />
                     {isEnvCopyTarget ? 'Clear env copy block' : 'Copy on env change'}
                 </button>
             )}
@@ -84,7 +84,7 @@ export function ContextMenu({ x, y, onEdit, onFocus, onDelete, onClose, isEnvCop
                     onDelete();
                     onClose();
                 }}
-                className="w-full px-4 py-2 text-left hover:bg-red-500/10 text-red-500 transition-colors flex items-center gap-2 text-sm"
+                className="w-full px-4 py-2 text-left hover:bg-danger/10 text-danger transition-colors flex items-center gap-2 text-sm"
             >
                 <Trash2 className="w-4 h-4" />
                 Delete

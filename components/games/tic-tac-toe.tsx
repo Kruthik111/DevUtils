@@ -119,7 +119,7 @@ export function TicTacToe({ onFinish }: { onFinish: (result: Result) => void }) 
             disabled={!!cell || !!result || thinking}
             aria-label={`Cell ${i + 1}${cell ? `, ${cell}` : ""}`}
             className={cn(
-              "aspect-square rounded-2xl border border-border/50 bg-foreground/5 text-4xl font-bold transition-all",
+              "aspect-square rounded-xl border border-border/50 bg-foreground/5 text-4xl font-semibold transition-all",
               !cell && !result && !thinking && "hover:bg-primary/10 hover:border-primary/50",
               cell === "X" ? "text-primary" : "text-foreground/70",
               winLine.includes(i) && "bg-primary/20 border-primary"

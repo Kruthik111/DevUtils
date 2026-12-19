@@ -80,7 +80,7 @@ export function UserAccessManager() {
     if (!isAdmin) return null;
 
     return (
-        <div className="bg-background/80 backdrop-blur-xl border border-border/50 rounded-3xl p-6 shadow-xl">
+        <div className="bg-background/80 border border-border/50 rounded-xl p-6">
             <h2 className="text-xl font-semibold mb-4">User Access Management</h2>
             {loading ? (
                 <Loading text="Loading users..." fullScreen={false} />
@@ -116,8 +116,8 @@ export function UserAccessManager() {
                                                         className={cn(
                                                             "w-8 h-8 rounded-lg flex items-center justify-center transition-all",
                                                             hasAccess
-                                                                ? "bg-green-500/20 text-green-500 hover:bg-green-500/30"
-                                                                : "bg-red-500/20 text-red-500 hover:bg-red-500/30"
+                                                                ? "bg-success/20 text-success hover:bg-success/30"
+                                                                : "bg-danger/20 text-danger hover:bg-danger/30"
                                                         )}
                                                     >
                                                         {hasAccess ? (

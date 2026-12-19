@@ -6,14 +6,14 @@ import { cn } from "@/lib/utils";
 
 export function NotesPageSkeleton() {
   return (
-    <div className="p-2 md:p-4 min-h-screen animate-in fade-in duration-500">
+    <div className="p-2 md:p-4 min-h-screen animate-in fade-in duration-200">
       <div className="w-full mx-auto">
         {/* Tab Bar Skeleton */}
         <div className="flex items-center gap-1 mb-8 overflow-x-auto pb-2 scrollbar-none">
-          <Skeleton className="w-24 h-10 rounded-xl shrink-0" />
-          <Skeleton className="w-24 h-10 rounded-xl shrink-0" />
-          <Skeleton className="w-24 h-10 rounded-xl shrink-0" />
-          <Skeleton className="w-10 h-10 rounded-xl shrink-0" />
+          <Skeleton className="w-24 h-10 rounded-lg shrink-0" />
+          <Skeleton className="w-24 h-10 rounded-lg shrink-0" />
+          <Skeleton className="w-24 h-10 rounded-lg shrink-0" />
+          <Skeleton className="w-10 h-10 rounded-lg shrink-0" />
         </div>
 
         {/* Tools Bar Skeleton */}

@@ -3,9 +3,7 @@ const isFileProtocol = self.location.protocol === 'file:';
 const urlsToCache = [
   '/',
   '/notes',
-  '/test-tool',
-  '/extension',
-  '/sign-in',
+  '/signin',
 ];
 
 // Install event - cache resources

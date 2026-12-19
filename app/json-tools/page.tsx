@@ -16,7 +16,6 @@ import {
   Link,
   Unlink,
 } from "lucide-react";
-import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 
@@ -79,7 +78,7 @@ export default function JsonToolsPage() {
   const [activeAction, setActiveAction] = useState<Action>("decode");
   const [searchQuery, setSearchQuery] = useState("");
   const [indentSize, setIndentSize] = useState(2);
-  const [showExternalTools, setShowExternalTools] = useState(true);
+  const [showExternalTools, setShowExternalTools] = useState(false);
 
   // --- Validator logic ---
   const validation = useMemo(() => {
@@ -226,7 +225,7 @@ export default function JsonToolsPage() {
 
   const actionBtn = (active: boolean) =>
     cn(
-      "flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 w-full disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-secondary disabled:hover:border-border",
+      "flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 w-full disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-secondary disabled:hover:border-border",
       active
         ? "bg-primary text-primary-foreground border border-primary shadow-sm"
         : "bg-secondary border border-border text-foreground hover:bg-accent hover:border-primary/40"
@@ -242,13 +241,11 @@ export default function JsonToolsPage() {
       <div className="max-w-[1800px] mx-auto">
             {/* Validation Status */}
             {input.trim() && (
-              <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
+              <div
                 className={cn(
-                  "mb-4 px-4 py-2.5 rounded-xl border flex items-center justify-between text-xs font-bold uppercase tracking-wider transition-colors",
+                  "mb-4 px-4 py-2.5 rounded-lg border flex items-center justify-between text-xs font-semibold transition-colors",
                   validation.valid
-                    ? "bg-green-500/10 border-green-500/20 text-green-600"
+                    ? "bg-success/10 border-success/20 text-success"
                     : "bg-secondary border-border text-foreground/60"
                 )}
               >
@@ -256,84 +253,23 @@ export default function JsonToolsPage() {
                   {validation.valid ? <Check className="w-4 h-4" /> : <X className="w-4 h-4" />}
                   <span>{validation.valid ? "JSON is Valid" : `Not valid JSON: ${validation.error}`}</span>
                 </div>
-              </motion.div>
+              </div>
             )}
 
-            {/* Search - above the editors */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
-              className="mb-4"
-            >
-              <div className="bg-secondary border border-border rounded-2xl p-4">
-                <div className="relative">
-                  <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-foreground/55" />
-                  <input
-                    type="text"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Search paths or values in your parsed JSON..."
-                    className={cn(
-                      "w-full pl-11 pr-4 py-3 rounded-xl border border-border",
-                      "bg-background text-foreground",
-                      "focus:outline-none focus:ring-1 focus:ring-primary/50",
-                      "transition-all duration-200 text-sm"
-                    )}
-                  />
-                </div>
-
-                {searchQuery.trim() && validation.valid && (
-                  <div className="mt-4 border-t border-border pt-4 max-h-64 overflow-y-auto custom-scrollbar">
-                    {searchResults.length > 0 ? (
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-                        {searchResults.map((result, i) => (
-                          <div
-                            key={i}
-                            className="flex items-center justify-between gap-3 text-xs p-3 rounded-xl bg-background border border-border hover:border-primary/30 transition-all"
-                          >
-                            <div className="flex flex-col gap-1 overflow-hidden">
-                              <span className="text-primary font-black tracking-tighter truncate">
-                                {result.path}
-                              </span>
-                              <span className="text-foreground/60 font-mono truncate">
-                                {result.value}
-                              </span>
-                            </div>
-                            <button
-                              onClick={() => handleCopy(result.value)}
-                              className="shrink-0 p-2 text-foreground/45 hover:text-foreground transition-colors"
-                            >
-                              <Copy className="w-3.5 h-3.5" />
-                            </button>
-                          </div>
-                        ))}
-                      </div>
-                    ) : (
-                      <p className="text-center py-4 text-xs font-bold text-foreground/45 uppercase tracking-widest">No matching keys or values</p>
-                    )}
-                  </div>
-                )}
-              </div>
-            </motion.div>
-
             {/* Editors Grid */}
-            <div className="grid grid-cols-1 lg:grid-cols-[1fr_200px_1fr] gap-4 items-stretch mb-8">
+            <div className="grid grid-cols-1 lg:grid-cols-[1fr_200px_1fr] gap-4 items-stretch mb-4">
               {/* Left Column - Input */}
-              <motion.div
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.2 }}
+              <div
                 className="flex flex-col h-full"
               >
-                <div className="bg-secondary border border-border rounded-2xl shadow-xl overflow-hidden flex flex-col grow">
+                <div className="bg-secondary border border-border rounded-xl overflow-hidden flex flex-col grow">
                   <div className="flex items-center justify-between px-5 py-3 border-b border-border bg-accent/40">
-                    <div className="flex items-center gap-2 uppercase tracking-widest text-[10px] font-black text-foreground">
+                    <div className="flex items-center gap-2 text-xs font-semibold text-foreground">
                       <div className="w-2 h-2 rounded-full bg-primary" />
                       Input
                     </div>
                     <div className="flex items-center gap-4">
-                      <span className="text-[10px] font-bold text-foreground/55 uppercase">
+                      <span className="text-xs font-semibold text-foreground/55 ">
                         {input.trim() ? `${lineCount} LINES · ${input.length} CHARS` : "Paste below"}
                       </span>
                       {input && (
@@ -360,7 +296,7 @@ export default function JsonToolsPage() {
                     placeholder={'Paste JSON to validate/format, or any text to URL encode/decode...\n\n{\n  "name": "DevUtils",\n  "active": true\n}'}
                   />
                 </div>
-              </motion.div>
+              </div>
 
               {/* Middle action column */}
               <div className="flex lg:flex-col flex-wrap gap-3 lg:justify-center lg:py-8">
@@ -421,39 +357,36 @@ export default function JsonToolsPage() {
 
                 <button
                   onClick={handleClear}
-                  className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-foreground/70 border border-transparent hover:text-red-600 hover:border-red-600/30 hover:bg-red-600/10 transition-all w-full"
+                  className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-xs font-semibold text-foreground/70 border border-transparent hover:text-danger hover:border-danger/30 hover:bg-danger/10 transition-all w-full"
                 >
                   <Trash2 className="w-4 h-4" />
-                  CLEAR ALL
+                  Clear all
                 </button>
               </div>
 
               {/* Right Column - Output */}
-              <motion.div
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.2 }}
+              <div
                 className="flex flex-col h-full"
               >
-                <div className="bg-secondary border border-border rounded-2xl shadow-xl overflow-hidden flex flex-col grow">
+                <div className="bg-secondary border border-border rounded-xl overflow-hidden flex flex-col grow">
                   <div className="flex items-center justify-between px-5 py-3 border-b border-border bg-accent/40">
-                    <div className="flex items-center gap-2 uppercase tracking-widest text-[10px] font-black text-foreground">
-                      <div className="w-2 h-2 rounded-full bg-green-500" />
+                    <div className="flex items-center gap-2 text-xs font-semibold text-foreground">
+                      <div className="w-2 h-2 rounded-full bg-success" />
                       Result
                     </div>
                     <div className="flex items-center gap-4">
-                      <span className="text-[10px] font-bold text-foreground/55 uppercase">
+                      <span className="text-xs font-semibold text-foreground/55 ">
                         {output.trim() ? `${outputLineCount} LINES` : "Result here"}
                       </span>
                       <div className="flex items-center gap-1.5">
-                        <span className="text-[10px] font-bold text-foreground/55 uppercase">Indent</span>
+                        <span className="text-xs font-semibold text-foreground/55 ">Indent</span>
                         <select
                           value={indentSize}
                           onChange={(e) => setIndentSize(Number(e.target.value))}
-                          className="bg-transparent text-[10px] font-bold text-foreground outline-none cursor-pointer"
+                          className="bg-transparent text-xs font-semibold text-foreground outline-none cursor-pointer"
                         >
-                          <option value={2} className="bg-background">2 SPACES</option>
-                          <option value={4} className="bg-background">4 SPACES</option>
+                          <option value={2} className="bg-background">2 spaces</option>
+                          <option value={4} className="bg-background">4 spaces</option>
                           <option value={1} className="bg-background">1 TAB</option>
                         </select>
                       </div>
@@ -482,22 +415,74 @@ export default function JsonToolsPage() {
                     />
                     {!output && validation.valid && (
                       <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                        <div className="bg-primary/10 border border-primary/20 px-4 py-2 rounded-lg text-[10px] font-bold text-primary/80 uppercase tracking-widest">
+                        <div className="bg-primary/10 border border-primary/20 px-4 py-2 rounded-lg text-xs font-semibold text-primary/80 ">
                           Ready to format
                         </div>
                       </div>
                     )}
                   </div>
                 </div>
-              </motion.div>
+              </div>
+            </div>
+
+            {/* Search - below the editors, so the editor is the first thing on screen */}
+            <div
+              className="mb-4"
+            >
+              <div>
+                <div className="relative">
+                  <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-foreground/55" />
+                  <input
+                    type="text"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="Search paths or values in your parsed JSON..."
+                    className={cn(
+                      "w-full pl-11 pr-4 py-3 rounded-lg border border-border",
+                      "bg-background text-foreground",
+                      "focus:outline-none focus:ring-1 focus:ring-primary/50",
+                      "transition-all duration-200 text-sm"
+                    )}
+                  />
+                </div>
+
+                {searchQuery.trim() && validation.valid && (
+                  <div className="mt-4 border-t border-border pt-4 max-h-64 overflow-y-auto custom-scrollbar">
+                    {searchResults.length > 0 ? (
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                        {searchResults.map((result, i) => (
+                          <div
+                            key={i}
+                            className="flex items-center justify-between gap-3 text-xs p-3 rounded-lg bg-background border border-border hover:border-primary/30 transition-all"
+                          >
+                            <div className="flex flex-col gap-1 overflow-hidden">
+                              <span className="text-primary font-semibold truncate">
+                                {result.path}
+                              </span>
+                              <span className="text-foreground/60 font-mono truncate">
+                                {result.value}
+                              </span>
+                            </div>
+                            <button
+                              onClick={() => handleCopy(result.value)}
+                              className="shrink-0 p-2 text-foreground/45 hover:text-foreground transition-colors"
+                            >
+                              <Copy className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                    ) : (
+                      <p className="text-center py-4 text-xs font-semibold text-foreground/45 ">No matching keys or values</p>
+                    )}
+                  </div>
+                )}
+              </div>
             </div>
 
             {/* External Tools */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-              className="bg-secondary border border-border rounded-3xl shadow-2xl p-8"
+            <div
+              className="border border-border rounded-xl p-4"
             >
               <button
                 onClick={() => setShowExternalTools(!showExternalTools)}
@@ -507,11 +492,11 @@ export default function JsonToolsPage() {
                   <ExternalLink className="w-4 h-4 text-primary" />
                 </div>
                 <div>
-                  <h2 className="text-sm font-black text-foreground uppercase tracking-widest leading-none">
-                    External Utilities
+                  <h2 className="text-sm font-semibold text-foreground leading-none">
+                    More JSON tools
                   </h2>
-                  <p className="text-[10px] text-foreground/55 uppercase tracking-tighter mt-1 font-bold">
-                    Advanced tools for special use cases
+                  <p className="text-xs text-foreground/55 mt-1">
+                    Other JSON tools for special cases
                   </p>
                 </div>
                 <div className="ml-auto">
@@ -524,9 +509,7 @@ export default function JsonToolsPage() {
               </button>
               
               {showExternalTools && (
-                <motion.div 
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: "auto" }}
+                <div
                   className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-8"
                 >
                   {externalTools.map((tool) => (
@@ -536,8 +519,8 @@ export default function JsonToolsPage() {
                       target="_blank"
                       rel="noopener noreferrer"
                       className={cn(
-                        "flex items-start gap-4 p-5 rounded-2xl border border-border bg-background",
-                        "hover:bg-accent hover:border-primary/40 transition-all duration-300",
+                        "flex items-start gap-4 p-5 rounded-xl border border-border bg-background",
+                        "hover:bg-accent hover:border-primary/40 transition-all duration-200",
                         "group/tool"
                       )}
                     >
@@ -545,18 +528,18 @@ export default function JsonToolsPage() {
                         <ExternalLink className="w-3.5 h-3.5 text-primary" />
                       </div>
                       <div>
-                        <div className="font-black text-[11px] text-foreground group-hover/tool:text-primary transition-colors uppercase tracking-widest">
+                        <div className="font-semibold text-xs text-foreground group-hover/tool:text-primary transition-colors ">
                           {tool.name}
                         </div>
-                        <div className="text-[10px] text-foreground/55 mt-1.5 leading-relaxed font-medium">
+                        <div className="text-xs text-foreground/55 mt-1.5 leading-relaxed font-medium">
                           {tool.description}
                         </div>
                       </div>
                     </a>
                   ))}
-                </motion.div>
+                </div>
               )}
-            </motion.div>
+            </div>
       </div>
     </div>
   );
